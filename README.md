@@ -1,14 +1,14 @@
 ![FlashDive · Desktop agent inference](assets/logo.svg)
 
-[简体中文](README.zh-CN.md) · [Run a benchmark](docs/BENCHMARK.md) · [Research](docs/research/README.md) · [Results](docs/RESULTS.md) · [Roadmap](ROADMAP.md) · [Contribute](CONTRIBUTING.md)
+**Research preview · 0.2.0** · [简体中文](README.zh-CN.md) · [Run a benchmark](docs/BENCHMARK.md) · [Research](docs/research/README.md) · [Results](docs/RESULTS.md) · [Roadmap](ROADMAP.md) · [Contribute](CONTRIBUTING.md)
 
 **FlashDive is a high-performance desktop agent framework built on [MiniSkydive](https://github.com/MiG-NJU/MiniSkydive).** It explores real-time GUI interaction through efficient visual perception, faster action generation and asynchronous inference scheduling.
 
-The local benchmark runs the same MiniSkydive action loop, reader, task and click checks in both arms. You can vary the wait after each click and the reuse of identical visual inputs separately, then measure time to a correct click and time to verified task completion.
+**With Qwen3-VL-2B-Instruct, FlashDive cut median task time from 17.985 to 10.091 seconds (1.78×)** on a Windows CPU. Both versions clicked and verified three digits in each of two keypad layouts. The first click took about 4.9 seconds in both versions. FlashDive saved time on later clicks by skipping repeated model calls when the buttons stayed the same.
 
-**Research preview · 0.2.0** — The local benchmark runs on a CPU with no private model files. The broader desktop experiments use a separate Linux client.
+[Run the VLM benchmark](docs/BENCHMARK.md) · [Inspect the paired records](benchmarks/qwen/rows.jsonl) · [Review the GPU experiments](docs/RESULTS.md) · [Apache-2.0](LICENSE)
 
-## Watch a real run
+## Watch Qwen complete the task
 
 [![Side-by-side Qwen CPU recording. The baseline has entered two digits and FlashDive has verified all three.](assets/demo/qwen.png)](assets/demo/qwen.mp4)
 
@@ -16,9 +16,35 @@ The local benchmark runs the same MiniSkydive action loop, reader, task and clic
 
 Both clips show real Chromium events on a generated keypad. The two runs were recorded separately and aligned at the first instruction. The timer includes recording overhead. Download the MP4 if GitHub does not play it inline.
 
+## Where the VLM saves time
+
+Both versions run the same [MiniSkydive action loop](src/flashdive/runtime.py), the same frozen model and the same tasks. Qwen reads six button images as a batch. FlashDive can reuse that batch only while the inputs stay identical. Both versions always read the final receipt from a new screenshot.
+
+| Layout | Model calls including review | MiniSkydive | FlashDive | Task speedup |
+|---|---:|---:|---:|---:|
+| Buttons stay in place | 4 → 2 | 17.95 s | 7.64 s | **2.35×** |
+| Buttons move after the first click | 4 → 3 | 18.02 s | 12.54 s | **1.44×** |
+| Median of the two tasks | — | 17.985 s | 10.091 s | **1.78×** |
+
+The [bundled run](docs/LOCAL.md) used FP32 and three CPU threads. On a clean install, repeating the same two tasks gave **1.76×** (17.83 → 10.15 s). First-click P50 went from 4.65 to 4.93 s in that repeat. These small samples measure time through verification on a controlled keypad. They cannot establish a general speedup on unfamiliar desktops.
+
 ## Run it yourself
 
-From the source root in a fresh Python 3.12 environment, run the following commands. The benchmark uses installed Edge or Chrome on Windows. If the browser is missing, run `python -m playwright install chromium` after installing the dependencies.
+Start at the source root in a fresh Python 3.12 environment. Both options use an isolated Chromium page. On Windows, FlashDive looks for Edge or Chrome. If neither is available, run `python -m playwright install chromium` after installing the packages.
+
+### A. Run the public vision-language model
+
+These commands target x86-64 CPUs on Windows and Linux. The first run downloads the [4.26 GB checkpoint](https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct). FP32 parameters alone need about 8.5 GB of RAM. Allow extra memory for inference and the browser.
+
+```bash
+python -m pip install torch==2.8.0 torchvision==0.23.0 --index-url https://download.pytorch.org/whl/cpu
+python -m pip install ".[bench,vlm,video]"
+python -m flashdive bench --model qwen2 --download --pairs 2 --output vlm-pair
+```
+
+Check completions, wrong clicks and missing actions first. Then compare `first_ms` with `task_ms` under `flash joint successes`. To [recalculate the bundled run](benchmarks/README.md) without downloading weights, install the core package with `python -m pip install .` and run `python -m flashdive report benchmarks/qwen`.
+
+### B. Try the lightweight CPU demo
 
 ```bash
 python -m pip install ".[bench,video]"
@@ -26,16 +52,15 @@ python -m flashdive doctor
 python -m flashdive
 ```
 
-The last command runs six pairs in an isolated browser. It trains **Ridge-6**, a small digit classifier, from generated examples. No API key or access to your personal desktop is needed. Expect a table with completions, incorrect and missing actions, first click, step times and whole-task latency.
+The default runs six pairs with **Ridge-6**, a small digit classifier trained locally on generated examples. It needs no API key, model download or access to your personal desktop.
 
 | Goal | Command |
 |---|---|
-| Separate waiting from repeated inference | `python -m flashdive bench --pairs 12 --ablate --output trial` |
-| Recalculate a saved CPU run without loading a model | `python -m flashdive report benchmarks/qwen` |
-| Record a fresh pair with a layout change | `python -m flashdive record --shift --output clip` |
-| Run a frozen VLM after [installing the model dependencies](docs/BENCHMARK.md) | `python -m flashdive bench --model qwen2 --download --pairs 2` |
+| Isolate the effect of waiting and exact reuse | `python -m flashdive bench --pairs 12 --ablate --output trial` |
+| Record a moving layout | `python -m flashdive record --shift --output clip` |
+| Inspect your own Qwen results | `python -m flashdive report vlm-pair` |
 
-Choose new output directories. The last command downloads about 4.26 GB of model weights. See [more examples](examples/README.md) for offline use and the [Linux assistant](gpu/README.md) for controlled desktop commands.
+Use a new output directory for each run. [More examples](examples/README.md) · [Separate Linux desktop client](gpu/README.md)
 
 ## What changes between runs?
 
@@ -47,13 +72,13 @@ Choose new output directories. The last command downloads about 4.26 GB of model
 
 The goal order and button geometry are known. These tasks test repeated perception and scheduling. They do not establish free-form planning, unfamiliar desktop accuracy or dynamic tracking.
 
-## Measured on a Windows CPU
+## Why the lightweight demo shows a larger gain
 
-![Paired CPU task P50. Ridge-6 improves 3.31 times over 12 pairs and Qwen improves 1.78 times over 2 pairs.](assets/performance.svg)
+In the 12-pair Ridge-6 experiment, all four configurations completed every task. Removing the extra wait alone gave **3.30×**, exact reuse alone gave **1.00×**, and both together gave **3.31×**. The classifier is fast enough that waiting dominates. A clean install reproduced **3.33×** with both changes enabled.
 
-With Ridge-6, removing the wait alone delivered almost all the gain. Qwen took **4.87 → 4.85 seconds** to the first click. Its fixed-layout task saved two model calls (2.35×), while its moving-layout task saved one (1.44×). All attempts succeeded in this small sample. Two tasks give little information about tail latency or generalization.
+![Windows CPU task P50 through verification. Ridge-6 gained 3.31× over 12 pairs and Qwen gained 1.78× over two pairs.](assets/performance.svg)
 
-[Recompute the chart](benchmarks/README.md) · [P50/P95, errors and environment](docs/LOCAL.md) · [Measurement code](src/flashdive/metrics.py)
+[Recompute the chart](benchmarks/README.md) · [P50/P95 and environment](docs/LOCAL.md) · [Measurement code](src/flashdive/metrics.py)
 
 ## Historical GPU experiments
 
@@ -77,6 +102,8 @@ The 3.19× comparison changes task decomposition, image processing and execution
 
 Keep the optional control panel on loopback. Test only in an isolated environment you are authorized to operate.
 
-## Acknowledgments
+## License and acknowledgments
+
+The project's original code and documentation are licensed under [Apache-2.0](LICENSE). Third-party components, models and datasets retain their [respective terms](docs/THIRD_PARTY.md).
 
 We thank the [MiG-NJU MiniSkydive team](https://github.com/MiG-NJU/MiniSkydive) for the agent runtime and action loop. FlashDive includes an unmodified runtime subset from [revision 19013b5](https://github.com/MiG-NJU/MiniSkydive/tree/19013b5915ab38c379f2b08d48a160fa17e654bd) under the [Apache License 2.0](src/flashdive/_upstream/LICENSE). See [NOTICE](NOTICE) for attribution.

@@ -1,8 +1,10 @@
 # Credits and distribution boundaries · 第三方来源与分发范围
 
-This local review snapshot proposes [Apache-2.0](../LICENSE) for project-owned code and documentation. The owner must confirm the licensing choice and authorship before public release. Keep [NOTICE](../NOTICE) with the source and retain upstream notices when redistributing covered material. See [Apache 2.0 section 4](https://www.apache.org/licenses/LICENSE-2.0#redistribution). Names are used for attribution and reproducibility.
+FlashDive's original code and documentation are licensed under the [Apache License 2.0](../LICENSE). See [NOTICE](../NOTICE) for attribution and [section 4 of the license](https://www.apache.org/licenses/LICENSE-2.0#redistribution) for redistribution conditions.
 
-**当前只供本地审阅。** 项目名为 FlashDive，项目自有代码的许可待发布前确认。开源代码、模型权重、训练数据、截图与网站内容应分别核对权利。本清单记录核对到的来源和实际打包范围，不授予未列出的第三方权利。
+The table below identifies the upstream code included in this repository and the external resources used in experiments. Third-party components remain subject to their own licenses. Model weights, training examples and third-party website captures are excluded. The demo recordings show a locally generated keypad.
+
+FlashDive 自有代码和文档采用 [Apache-2.0 许可](../LICENSE)。署名见 [NOTICE](../NOTICE)。第三方组件、模型与数据集沿用各自的许可条款。下表区分了仓库实际收录的内容和仅用于实验的外部资源。仓库不含模型权重、训练样本或第三方网站截图。演示录像使用本地生成的数字键盘。
 
 ## Application and benchmark
 
@@ -24,7 +26,7 @@ The two pinned MiniSkydive revisions use the same top-level license blob. We did
 | [ScreenSpot-Pro](https://huggingface.co/datasets/likaixin/ScreenSpot-Pro) | Dataset card lists MIT. Application screenshots can contain other protected content. | Aggregate counts and timing only |
 | [OSWorld-G](https://github.com/xlang-ai/OSWorld-G) | The repository lists Apache-2.0. This does not settle redistribution of every underlying interface. | Aggregates and anonymous numeric question outcomes only |
 | [ShowUI](https://github.com/showlab/ShowUI) and [ShowUI-desktop](https://huggingface.co/datasets/showlab/ShowUI-desktop) | Code repository lists Apache-2.0. A separate license for all training assets was not established here. | Algorithm excerpts from this project and numerical summaries. No samples, feature tensors, LoRA weights or trained heads |
-| Public documentation pages and speech fixtures | Individual providers have separate terms. | No cached page, URL history, screenshot, audio, voice model, session or transcript |
+| Public documentation pages and speech fixtures | Individual providers have separate terms. | No third-party page cache, URL history, captured screenshot, audio, voice model, session or transcript |
 
 Matching SHA-256 digests in the launcher allow an operator to recognize their own archived files. They are not download links or a license to redistribute trained derivatives. Do not include model files in a public release until their provenance and distribution rights have been reviewed independently.
 

@@ -1,10 +1,12 @@
 FlashDive
-Independent experimental project. No affiliation with or endorsement by the upstream teams is implied.
+FlashDive's original code and documentation are licensed under the Apache License, Version 2.0.
+No affiliation with or endorsement by the upstream teams is implied.
 
 The local comparison and optional GPU client integrate MiniSkydive by MiG-NJU under Apache License 2.0.
 The reference revision is 19013b5915ab38c379f2b08d48a160fa17e654bd.
 The Arena reference revision is 1d828838ad9a9900a343149898f28bd771608701.
 An unmodified runtime subset, configuration and upstream LICENSE ship in src/flashdive/_upstream.
-Browser games, model weights, training examples and website captures are excluded.
+Arena games, model weights, training examples and third-party website captures are excluded.
+The demo recordings show FlashDive's locally generated browser tasks.
 This repository adds a restricted workspace, decoding and scheduling experiments, measurement tools,
 a CPU-only example and derived numerical measurements. See docs/THIRD_PARTY.md for details.
