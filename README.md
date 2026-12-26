@@ -1,12 +1,22 @@
-# FlashDive
+![FlashDive · Desktop agent inference](assets/logo.svg)
 
-English · [简体中文](README.zh-CN.md) · [Benchmark and video](docs/BENCHMARK.md) · [Research report](docs/EXPERIMENTS.md) · [Training and rights](docs/TRAINING.md) · [Historical results](docs/RESULTS.md)
+[简体中文](README.zh-CN.md) · [Run a benchmark](docs/BENCHMARK.md) · [Research](docs/research/README.md) · [Results](docs/RESULTS.md) · [Roadmap](ROADMAP.md) · [Contribute](CONTRIBUTING.md)
 
-**Measure which part of a desktop agent gets faster on your own machine.** FlashDive runs the [MiniSkydive](https://github.com/MiG-NJU/MiniSkydive) action loop twice in an isolated browser, with the same model, tasks, input checks and visual review. It can isolate two changes, removing a fixed wait after a confirmed click and reusing a prediction when the model input is pixel-identical. This project is independent of the upstream team.
+**Where does a desktop agent spend its time?** FlashDive measures the time from a fresh screen to a click, then follows the task through final verification. It runs the [MiniSkydive](https://github.com/MiG-NJU/MiniSkydive) action loop with the same reader, input checks and task on both sides. You can change how long the agent waits and when it repeats visual inference.
 
-## Run a new comparison
+**Research preview · 0.2.0** — The local benchmark runs on a CPU with no private model files. The broader desktop experiments use a separate Linux client. This project is independent of the MiniSkydive team.
 
-Use a fresh activated Python 3.12 environment in the source directory. Windows can use an installed Edge or Chrome. If you need Chromium, run `python -m playwright install chromium` after installing the dependencies.
+## Watch a real run
+
+[![Side-by-side Qwen CPU recording. The baseline has entered two digits and FlashDive has verified all three.](assets/demo/qwen.png)](assets/demo/qwen.mp4)
+
+[Qwen3-VL-2B · fixed layout · 21.5 s](assets/demo/qwen.mp4) · [Ridge-6 · buttons move · 3.8 s](assets/demo/shift.mp4) · [Recording details](assets/demo/README.md)
+
+Both clips show real Chromium events on a generated keypad. The two runs were recorded separately and aligned at the first instruction. The timer includes recording overhead. Download the MP4 if GitHub does not play it inline.
+
+## Run it yourself
+
+From the source root in a fresh Python 3.12 environment, run the following commands. The benchmark uses installed Edge or Chrome on Windows. If the browser is missing, run `python -m playwright install chromium` after installing the dependencies.
 
 ```bash
 python -m pip install ".[bench,video]"
@@ -14,64 +24,53 @@ python -m flashdive doctor
 python -m flashdive
 ```
 
-The last command runs six pairs after one warm-up. It prints completions, incorrect and missing clicks, first event, step and whole-task P50/P95 and median speedups. Default **Ridge-6** is a six-class digit reader fitted from generated images on the CPU. No API, GPU, private checkpoint or historical archive is required.
+The last command runs six pairs in an isolated browser. It trains **Ridge-6**, a small digit classifier, from generated examples. No API key or access to your personal desktop is needed. Expect a table with completions, incorrect and missing actions, first click, step times and whole-task latency.
 
-```bash
-python -m flashdive bench --pairs 12 --ablate --output trial
-python -m flashdive report trial
-python -m flashdive record --shift --output clip
-```
+| Goal | Command |
+|---|---|
+| Separate waiting from repeated inference | `python -m flashdive bench --pairs 12 --ablate --output trial` |
+| Recalculate a saved CPU run without loading a model | `python -m flashdive report benchmarks/qwen` |
+| Record a fresh pair with a layout change | `python -m flashdive record --shift --output clip` |
+| Run a frozen VLM after [installing the model dependencies](docs/BENCHMARK.md) | `python -m flashdive bench --model qwen2 --download --pairs 2` |
 
-**For real VLM inference**, [install PyTorch, torchvision and the vlm extra](docs/BENCHMARK.md) and run `python -m flashdive bench --model qwen2 --download --pairs 2`. This retrieves public Qwen3-VL-2B-Instruct weights of about 4.26 GB. Use `--model-dir` for an existing local copy. CPU is the default.
+Choose new output directories. The last command downloads about 4.26 GB of model weights. See [more examples](examples/README.md) for offline use and the [Linux assistant](gpu/README.md) for controlled desktop commands.
 
-## What is measured
+## What changes between runs?
 
-Click three digits in order on a randomized six-button page, then read the receipt from pixels. Half the tasks move the buttons after click one. Both arms share a constrained task adapter with known geometry and explicit step order. The optimized arm skips the extra 180 ms wait after an acknowledgment. A changed tile invalidates the recognition cache. This experiment isolates scheduling and perception costs. It cannot establish open-desktop planning or unfamiliar application accuracy.
+![The baseline adds a 180 ms wait after a checked click. FlashDive can reuse unchanged input and always re-reads the receipt.](assets/architecture.svg)
 
-On one Windows CPU setup, the whole-task median improved **3.31×** with Ridge-6 (12 pairs) and **1.78×** with public Qwen3-VL-2B (2 pairs). Qwen still took about 4.85 seconds to the first click. See the [local validation notes](docs/LOCAL.md) for machine, versions and measurements. Use `python -m desktop_lab verify` for historical data and the [offline preview](docs/preview.html) for charts and simulated interruption. The [CPU reader](docs/REPRODUCE.md#reader) accepts controlled Chinese commands. The [Linux GPU assistant](gpu/README.md) can use the regular 8B route without trained heads. Historical `8-fast` and `8-three` require specific private files.
+- **Wait for evidence.** Both sides wait for a trusted click and two animation frames. FlashDive then drops the extra 180 ms delay. The page supplies a readiness signal specific to this test.
+- **Reuse only identical inputs.** The reader sees six known button regions. It must infer their digits from pixels. If a single input tile changes, the whole batch runs again. Reuse never crosses task boundaries.
+- **Check the outcome.** Before clicking, the adapter checks the page revision and hit target. Both sides read three receipt digits from fresh pixels. A refusal or a failed review counts against completion.
 
-## Historical GPU experiments, separate from the local benchmark
+The goal order and button geometry are known. These tasks test repeated perception and scheduling. They do not establish free-form planning, unfamiliar desktop accuracy or dynamic tracking.
 
+## Measured on a Windows CPU
 
-Each GUI-Owl row compares the same base model, BF16 precision and tasks on one NVIDIA RTX 6000D. V retains the original MiniSkydive action and reflection loop behind shared execution safeguards. A supplies the current step target. N proposes a point from an intermediate layer and can resume full decoding. Qwen uses the official FP8 checkpoint in a separate vLLM native MTP off/on comparison.
+![Paired CPU task P50. Ridge-6 improves 3.31 times over 12 pairs and Qwen improves 1.78 times over 2 pairs.](assets/performance.svg)
 
-Latency cells show **paired count, control P50/P95 → candidate P50/P95 in ms, ratio of medians**. First steps, individual clicks and tasks have different paired sets. Task time includes final review. Completion counts include all attempts.
+With Ridge-6, removing the wait alone delivered almost all the gain. Qwen took **4.87 → 4.85 seconds** to the first click. Its fixed-layout task saved two model calls (2.35×), while its moving-layout task saved one (1.44×). All attempts succeeded in this small sample. Two tasks give little information about tail latency or generalization.
 
-| Comparison | Completed / all | First step | Correct clicks | Full task |
-|---|---|---|---|---|
-| 8B square V → three-point N | 31→83 / 136 | 95, 588/682→179/319, 3.28× | 228, 857/1230→171/303, 5.03× | 30, 6725/9117→2111/3495, **3.19×** |
-| 8B wide A → three-point N | 110→111 / 136 | 128, 398/815→172/577, 2.32× | 477, 568/827→161/556, 3.52× | 106, 5238/6869→2315/3899, **2.26×** |
-| 32B square V → one-point N | 8→13 / 16 | 13, 1450/1587→625/740, 2.32× | 31, 1742/2152→587/891, 2.96× | 8, 11462/16132→3497/4733, **3.28×** |
-| Qwen3.6-35B-A3B web off → on | 3→3 / 6 | 4, 757/785→599/648, 1.26× | 6, 776/2062→631/1260, 1.23× | 3, 3560/7763→2640/6805, **1.35×** |
+[Recompute the chart](benchmarks/README.md) · [P50/P95, errors and environment](docs/LOCAL.md) · [Measurement code](src/flashdive/metrics.py)
 
-- **Selection matters.** The 8B square full-task 95% bootstrap interval spans 2.83–3.67×. Only 15/30 pairs reached 3×. Excluding the first 16 routes used for selection left 24 joint completions at 2.99×. The full 32B V baseline finished 60/136, but only the first 16 routes have matching N runs.
-- **Longer routes on other sites.** Excluding all sites used in selection left 91 four- or five-step routes on 48 sites. The 8B square pair completed 19 and 56. On the 19 joint successes the median fell from 7.13 s to 2.49 s (**2.87×**), with 8 reaching 3×. This [retrospective subset](experiments/host_holdout.py) needs validation on new data.
-- **200 ms remains difficult.** The 8B square candidate produced 390 correct clicks across 549 planned steps, including 226 within 200 ms (41.2%). There were 50 first unsent actions, 109 subsequent steps never reached and 3 failures after all clicks. No incorrect dispatches were recorded under literal, geometry, link and receipt checks. Pixel-only localization is measured separately.
-- **Regressions matter.** Native MTP accepted 224/268 proposed tokens, yet correct web steps fell from 10 to 6 and the easy group ran at 0.83× overall. The 32B Arena A1 Cups score went from 142 to 94 in one episode per arm. A fixed-duration score cannot establish a speedup.
+## Historical GPU experiments
 
-The evidence does not establish all goals together on open desktops. The goals are 3× task speed, P50 ≤200 ms / P95 ≤350 ms to a correct click, at least 99% simple accuracy and at most a two-percentage-point loss in general task success. Consumer GPU performance and native Windows inference remain unverified.
+One RTX 6000D, GUI-Owl-1.5 Instruct, BF16. Each row uses the same base model and tasks on both sides. Counts cover every attempt. Speeds compare whole-task medians including review on the **jointly completed** subset. Rows overlap.
 
-## Execution path
+| Comparison | Completed / attempted | Paired | Task P50 | Speedup |
+|---|---:|---:|---:|---:|
+| 4B · five-step practice | 7 → 8 / 8 | 7 | 7.37 → 1.77 s | 4.16× |
+| 8B · square web, full system | 31 → 83 / 136 | 30 | 6.72 → 2.11 s | **3.19×** |
+| 8B · wide web, matched step breakdown | 110 → 111 / 136 | 106 | 5.24 → 2.32 s | **2.26×** |
+| 8B · square, matched steps and image budget, early proposals vs full decoding | 80 → 83 / 136 | 79 | 2.65 → 2.38 s | **1.11×** |
+| 32B · square web pilot | 8 → 13 / 16 | 8 | 11.46 → 3.50 s | 3.28× |
 
-```mermaid
-flowchart LR
-    A[User instruction or change] --> B[Update intent generation]
-    W[Isolated window] --> F[Latest frame]
-    B --> P[Model proposal]
-    F --> P
-    P --> V{Verify label and point}
-    V -->|Rejected candidate| R[Resume full decoding]
-    R --> C[Check again or refuse]
-    V -->|Pass| G{Pre-dispatch check}
-    C -->|Pass| G
-    B --> G
-    F --> G
-    G -->|Valid| E[Restricted input and receipt]
-    G -->|Stale or stopped| S[Discard]
-    E --> W
-    E --> Z[Final review]
-```
+The 3.19× comparison changes task decomposition, image processing and execution together. Of 549 planned actions, 226 were correct within 200 ms. Visible labels, geometry and receipts assisted verification. A general 3× gain on consumer GPUs remains unproven. Historical heads and page snapshots are excluded. The bundled numbers support [recalculation](docs/REPRODUCE.md), with [full timing definitions](docs/MEASUREMENT.md) and [training limits](docs/TRAINING.md).
 
-[Reproduction and checks](docs/REPRODUCE.md) · [Architecture and boundaries](docs/ARCHITECTURE.md) · [Measurement](docs/MEASUREMENT.md) · [Research code](experiments/README.md) · [Third-party notices](docs/THIRD_PARTY.md) · [Apache-2.0](LICENSE)
+## Research and development
 
-Use only in isolated environments you are authorized to test. Keep the control panel on loopback. Browser profiles, raw logs, credentials and training weights are excluded.
+- [Technical overview](docs/technical-report.md) · [Optimization history](docs/research/optimization-history.md) · [Ablations](docs/research/ablation-studies.md) · [Negative results](docs/research/negative-results.md)
+- [Design and safety boundaries](docs/ARCHITECTURE.md) · [Research code](experiments/README.md) · [30 experiments in Chinese](docs/EXPERIMENTS.md)
+- [Roadmap](ROADMAP.md) · [Contribution guide](CONTRIBUTING.md) · [Citation](CITATION.cff) · [License](LICENSE) · [Third-party notices](docs/THIRD_PARTY.md)
+
+Keep the optional control panel on loopback. Test only in an isolated environment you are authorized to operate.

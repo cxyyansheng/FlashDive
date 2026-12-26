@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="356" viewBox="0 0 1040 356" role="img" aria-labelledby="title desc">
+<title id="title">FlashDive controlled browser loop</title>
+<desc id="desc">Each click starts from a new screenshot. Identical localization pixels allow reuse. After the trusted event, either wait another 180 ms or continue. Always read the final receipt with a fresh model call.</desc>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#91aebb"/></marker></defs>
+<rect width="1040" height="356" rx="16" fill="#0e1c28"/>
+<g font-family="Arial,Helvetica,sans-serif">
+  <text x="32" y="42" font-size="24" fill="#eaf4f7" font-weight="bold">One task, three clicks, one final review</text>
+  <text x="1004" y="41" text-anchor="end" font-family="monospace" font-size="16" fill="#91aebb">LOCAL BENCHMARK</text>
+  <g stroke="#91aebb" stroke-width="2" marker-end="url(#arrow)" fill="none">
+    <path d="M201 161H251"/><path d="M201 161H223V99H251"/>
+    <path d="M465 99H494V161H517"/><path d="M465 161H517"/>
+    <path d="M730 161H762V99H788"/><path d="M730 161H788"/>
+    <path d="M894 124V136"/><path d="M894 188V230H116V201"/>
+    <path d="M894 230V303H810"/>
+  </g>
+  <g fill="#183343" stroke="#406271">
+    <rect x="31" y="121" width="170" height="80" rx="10"/>
+    <rect x="253" y="136" width="212" height="52" rx="9"/>
+    <rect x="519" y="121" width="211" height="80" rx="10"/>
+    <rect x="790" y="136" width="213" height="52" rx="9"/>
+    <rect x="253" y="73" width="212" height="51" rx="9" stroke="#4ce3bb" fill="#103a37"/>
+    <rect x="790" y="73" width="213" height="51" rx="9" stroke="#e5ab6c" fill="#3f3328"/>
+    <rect x="440" y="277" width="367" height="52" rx="9"/>
+  </g>
+  <g text-anchor="middle" font-size="19" font-weight="bold" fill="#f3f8fa">
+    <text x="116" y="157">Capture</text><text x="116" y="181" font-size="16" fill="#b8cdd5" font-weight="normal">Fresh screenshot</text>
+    <text x="359" y="105" fill="#74ebd1">Reuse if identical</text><text x="359" y="169">Run the reader</text>
+    <text x="624" y="157">Check and click</text><text x="624" y="181" font-size="16" fill="#b8cdd5" font-weight="normal">Wait for receipt</text>
+    <text x="897" y="105" fill="#ffca8c">Extra 180 ms</text><text x="897" y="169">Next capture</text>
+    <text x="623" y="310">Read final receipt from fresh pixels</text>
+  </g>
+  <text x="133" y="254" font-size="16" fill="#b8cdd5">After clicks 1 and 2</text>
+  <text x="880" y="256" text-anchor="end" font-size="16" fill="#b8cdd5">After click 3</text>
+  <g font-size="16"><circle cx="39" cy="294" r="6" fill="#4ce3bb"/><text x="55" y="299" fill="#c1d7df">FlashDive can skip a model call</text>
+  <circle cx="39" cy="319" r="6" fill="#e5ab6c"/><text x="55" y="324" fill="#c1d7df">Baseline adds a fixed delay</text></g>
+</g></svg>

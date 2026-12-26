@@ -1,0 +1,54 @@
+{
+  "mode": "bench",
+  "pairs": 2,
+  "ablate": false,
+  "seed": 2026,
+  "shift_only": false,
+  "model": {
+    "model": "Qwen/Qwen3-VL-2B-Instruct",
+    "revision": null,
+    "weights_sha256": "7de1838c87a5349b016c26a1c3f7d2bc400a3d485f95ef39a7059ffd734977a0",
+    "device": "cpu",
+    "dtype": "torch.float32",
+    "torch": "2.8.0+cpu",
+    "transformers": "4.57.6",
+    "safetensors": "0.6.2",
+    "prompt": "Read the single printed digit in the image. Reply with only that digit.",
+    "threads": 3,
+    "vision_grid": "128x128 per tile, fixed processor size"
+  },
+  "version": "0.2.0",
+  "upstream": "19013b5915ab38c379f2b08d48a160fa17e654bd",
+  "browser": "159.0.4402.78",
+  "system": "Windows",
+  "arch": "AMD64",
+  "cpu": "AMD64 Family 26 Model 68 Stepping 0, AuthenticAMD",
+  "python": "3.12.16",
+  "packages": {
+    "playwright": "1.66.1",
+    "numpy": "2.5.5",
+    "pillow": "13.0.0"
+  },
+  "board_sha256": "40dc14abca2dbe0530472204edcaca7c9cbb122bcf3b9431e3d68e71cae3238b",
+  "arms": {
+    "original": [
+      true,
+      false
+    ],
+    "ready": [
+      false,
+      false
+    ],
+    "reuse": [
+      true,
+      true
+    ],
+    "flash": [
+      false,
+      true
+    ]
+  },
+  "warmup_ok": true,
+  "warmup_failure": "",
+  "rows_sha256": "7c5b23bf9cf191017fc5b17a8096bf52714f5763f40418644eeb523a750a8da5"
+}

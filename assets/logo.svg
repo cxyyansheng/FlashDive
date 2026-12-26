@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="184" viewBox="0 0 1040 184" role="img" aria-labelledby="title desc">
+  <title id="title">FlashDive</title>
+  <desc id="desc">A folded teal arrow dives past three screen frames. Desktop agent inference research.</desc>
+  <defs>
+    <linearGradient id="bg"><stop stop-color="#0c1723"/><stop offset="1" stop-color="#102e37"/></linearGradient>
+    <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#69e2ce" opacity=".25"/></pattern>
+    <linearGradient id="fold" x2=".65" y2="1"><stop stop-color="#abffe0"/><stop offset="1" stop-color="#35d6b5"/></linearGradient>
+  </defs>
+  <rect width="1040" height="184" rx="16" fill="url(#bg)"/>
+  <rect x="506" width="522" height="184" fill="url(#grid)"/>
+  <g transform="translate(46 35)">
+    <path fill="#237f87" d="M0 6h48l58 103-63-51 19 1z"/>
+    <path fill="url(#fold)" d="M0 6h115L72 43H39z"/>
+    <path fill="#6ef2cd" d="M39 43h64L73 68l33 41z"/>
+    <path fill="#f5c17e" d="M106 43h12l-9 8z"/>
+  </g>
+  <text x="193" y="102" font-family="Arial,Helvetica,sans-serif" font-size="76" font-weight="700" letter-spacing="-3" fill="#f1f7fb">Flash<tspan fill="#67e6c7">Dive</tspan></text>
+  <text x="197" y="138" font-family="monospace" font-size="15" letter-spacing="2.2" fill="#b6d0d9">DESKTOP AGENT INFERENCE</text>
+  <g fill="none" stroke-width="2">
+    <rect x="684" y="26" width="152" height="96" rx="9" fill="#0d242f" stroke="#2d5260"/>
+    <rect x="732" y="46" width="152" height="96" rx="9" fill="#102b35" stroke="#43818a"/>
+    <rect x="780" y="66" width="152" height="96" rx="9" fill="#102932" stroke="#6cd9c9"/>
+    <path stroke="#45747d" d="M780 88h152M797 104h52m-52 12h34"/>
+    <path stroke="#5ce6c2" stroke-width="4" stroke-linecap="round" d="M794 78h1m8 0h1m8 0h1"/>
+    <circle cx="886" cy="123" r="14" stroke="#f7bd76"/>
+    <path d="M886 123l32 11-13 6-6 13z" fill="#f7bd76" stroke="#102932"/>
+    <path stroke="#5be0c3" stroke-dasharray="6 9" d="M576 133c37-106 123 50 182-57S886 86 886 86"/>
+  </g>
+</svg>

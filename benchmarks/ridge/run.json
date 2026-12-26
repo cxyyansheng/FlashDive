@@ -1,0 +1,50 @@
+{
+  "mode": "bench",
+  "pairs": 12,
+  "ablate": true,
+  "seed": 2026,
+  "shift_only": false,
+  "model": {
+    "model": "Ridge-6",
+    "device": "cpu",
+    "dtype": "float64",
+    "weights_sha256": "b73fc054e8372c89690e0ad35d1ee5c7526c3dfe3bf786a1ca7a6560d19143e7",
+    "holdout_correct": 72,
+    "holdout_n": 72,
+    "source": "external"
+  },
+  "version": "0.2.0",
+  "upstream": "19013b5915ab38c379f2b08d48a160fa17e654bd",
+  "browser": "159.0.4402.78",
+  "system": "Windows",
+  "arch": "AMD64",
+  "cpu": "AMD64 Family 26 Model 68 Stepping 0, AuthenticAMD",
+  "python": "3.12.16",
+  "packages": {
+    "playwright": "1.66.1",
+    "numpy": "2.5.5",
+    "pillow": "13.0.0"
+  },
+  "board_sha256": "40dc14abca2dbe0530472204edcaca7c9cbb122bcf3b9431e3d68e71cae3238b",
+  "arms": {
+    "original": [
+      true,
+      false
+    ],
+    "ready": [
+      false,
+      false
+    ],
+    "reuse": [
+      true,
+      true
+    ],
+    "flash": [
+      false,
+      true
+    ]
+  },
+  "warmup_ok": true,
+  "warmup_failure": "",
+  "rows_sha256": "863ac5bb9c8c9fb1ae6ddb1a77d9a3dc1a65ee510bfc43b128fd25ad05cf0b88"
+}

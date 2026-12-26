@@ -1,12 +1,22 @@
-# FlashDive
+![FlashDive 桌面智能体推理加速研究](assets/logo.svg)
 
-[English](README.md) · 简体中文 · [实测与录屏](docs/BENCHMARK.md) · [一步步看探索过程](docs/JOURNEY.zh-CN.md) · [技术探索报告](docs/EXPERIMENTS.md) · [训练与权重](docs/TRAINING.md) · [历史数据](docs/RESULTS.md)
+[English](README.md) · [安装与实测](docs/BENCHMARK.md) · [11 步探索回顾](docs/JOURNEY.zh-CN.md) · [研究导航](docs/research/README.md) · [全部结果](docs/RESULTS.md) · [路线图](ROADMAP.md) · [参与贡献](CONTRIBUTING.md)
 
-**在自己的机器上，测量桌面智能体究竟快在哪里。** FlashDive 在同一个隔离浏览器里依次运行 [MiniSkydive](https://github.com/MiG-NJU/MiniSkydive) 原版动作循环和优化循环。两边使用同一模型、同一道题、相同的点击检查与最终视觉复核。它是独立项目，与上游团队无隶属关系。
+**桌面智能体时间花在哪一步？** FlashDive 既测看到画面后多久点对，也测完成任务并复核需要多久。两组运行同一个 [MiniSkydive](https://github.com/MiG-NJU/MiniSkydive) 动作循环，使用相同模型、题目和点击检查。你可以分别改变等待策略和重复识别策略，查看各自的收益。
 
-## 第一次实测
+**研究预览版 0.2.0**。本地对照只用 CPU 就能运行，无需私有权重。更大范围的桌面实验另有 Linux 客户端。本项目独立于 MiniSkydive 上游团队。
 
-用 Python 3.12，在解压后的目录新建并激活虚拟环境。Windows 已装 Edge 或 Chrome 时通常无需另装浏览器。其他情况先在安装依赖后运行 `python -m playwright install chromium`。
+## 先看一次真实运行
+
+[![公开 Qwen 模型在 CPU 上的实机录像。左侧原版已输入两位，右侧 FlashDive 已完成三位数字并通过复核。](assets/demo/qwen.png)](assets/demo/qwen.mp4)
+
+[Qwen3-VL-2B 固定布局 · 21.5 秒](assets/demo/qwen.mp4) · [Ridge-6 按键换位 · 3.8 秒](assets/demo/shift.mp4) · [录制方法与时间口径](assets/demo/README.md)
+
+两段视频都在独立 Chromium 页面真实点击。左右两组分别录制，按指令起点对齐，计时包含录制开销。若 GitHub 没有内嵌播放，可下载 MP4 查看。
+
+## 在自己的机器上跑一遍
+
+使用 Python 3.12，在全新虚拟环境中进入源码根目录。Windows 会优先查找 Edge 或 Chrome。若没有兼容浏览器，装好依赖后执行 `python -m playwright install chromium`。
 
 ```bash
 python -m pip install ".[bench,video]"
@@ -14,64 +24,53 @@ python -m flashdive doctor
 python -m flashdive
 ```
 
-最后一条会跑六对真实浏览器任务，输出成功率、错点、未执行数、首次输入、步骤与整任务 P50/P95 和倍数。默认使用自带的 **Ridge-6 合成数字识别器**，每次启动现场训练，无需 API、GPU、历史归档或私有权重。测速前有一次单独预热。用以下命令拆开收益，或自己录制并排视频。
+最后一条命令会在隔离浏览器中运行六对任务。默认的 **Ridge-6 是小型数字分类器**，使用现场生成的字形训练。无需 API 密钥，不读取你的桌面。输出包含任务完成数、误点、未执行、首击、各步和整任务耗时。
 
-```bash
-python -m flashdive bench --pairs 12 --ablate --output trial
-python -m flashdive report trial
-python -m flashdive record --shift --output clip
-```
+| 想验证什么 | 命令 |
+|---|---|
+| 分别测量等待与视觉复用的贡献 | `python -m flashdive bench --pairs 12 --ablate --output trial` |
+| 无需加载模型，直接复算已有的 CPU 数据 | `python -m flashdive report benchmarks/qwen` |
+| 录制一组按键换位的实机对比 | `python -m flashdive record --shift --output clip` |
+| [装好模型依赖](docs/BENCHMARK.md)后运行公开视觉语言模型 | `python -m flashdive bench --model qwen2 --download --pairs 2` |
 
-**想验证真实 VLM**，先按[安装说明](docs/BENCHMARK.md)安装 PyTorch、torchvision 和 `.[vlm]`，然后执行 `python -m flashdive bench --model qwen2 --download --pairs 2`。首次下载公开的 Qwen3-VL-2B-Instruct，权重约 4.26 GB。也可用 `--model-dir` 指定本地目录。默认使用 CPU，显卡需显式选择。
+输出目录需使用新名称。最后一条命令首次下载约 4.26 GB 的公开权重。另见[常用示例](examples/README.md)与支持受限中文指令的 [Linux 桌面助手](gpu/README.md)。
 
-## 这个测试能说明什么
+## 两组具体差在哪里？
 
-每道题随机排列六个数字，依次点击三个并重新看图读回结果。半数题目第一次点击后换位。两组共用已知按键区域、指令拆步、模型读数和浏览器回执。优化组在确认页面已响应后省去额外的 180 ms 等待，并仅在模型输入像素完全一致时复用识别结果。换位后重新推理。**数字键盘只测受控任务的等待和视觉复用，无法验证开放桌面规划或陌生界面定位。**
+![每次动作都采集新截图。像素一致时可复用识别，页面响应后可省去额外 180 毫秒等待。最终回执始终重新识别。](assets/architecture.svg)
 
-本机对照中，Ridge-6 整任务 **3.31×**（12 对），公开 Qwen3-VL-2B CPU **1.78×**（2 对）。Qwen 首击约 4.85 秒，尚无明显改善。[本地验收记录](docs/LOCAL.md)列出实际设备、版本和小样本结果。用 `python -m desktop_lab verify` 复算历史数据，打开[离线预览](docs/preview.html)查看图表和模拟打断。要实际输入中文指令，可按[阅读器说明](docs/REPRODUCE.md#reader)启动 CPU 浏览器版本，或使用 [Linux GPU 桌面助手](gpu/README.md)。普通的 8B 路径无需私有头。历史 `8-fast` 与 `8-three` 需另行取得特定训练文件。
+- **确认页面响应再继续。** 两组都等待浏览器确认真实点击，再等两个动画帧。FlashDive 省去此后额外的 180 毫秒。这里依赖测试页面提供的就绪信号。
+- **完全相同才复用。** 模型需要从六个已知区域的像素读出数字。任一输入区域变化，就重新识别整批按键。任务之间不共享结果。
+- **每次操作都要核验。** 点击前检查页面版本和落点，最后从新截图重新读出三个回执数字。拒点、漏点和复核失败都计入结果。
 
-## 历史 GPU 实验，独立于上面的本地测试
+按键区域和目标顺序已知。该测试可以隔离等待与重复推理的开销，不能证明开放桌面的规划、陌生界面定位或动态追踪能力。
 
+## Windows CPU 实测
 
-GUI-Owl 同规模各组使用相同基座、BF16、相同任务和一张 NVIDIA RTX 6000D。V 保留原版 MiniSkydive 动作和反思循环，执行端使用共同的隔离与安全限制。A 给出当前步目标。N 从中间层读出候选点，未通过独立核验时恢复主模型计算。Qwen 行使用官方 FP8 权重，单独比较 vLLM 原生 MTP 开关。
+![Ridge-6 的 12 对任务整任务快 3.31 倍，Qwen 的 2 对任务快 1.78 倍，计时包括复核。](assets/performance.svg)
 
-每格为 **配对数，基线 P50/P95 → 候选 P50/P95，P50 倍率**，毫秒。第一步和所有正确点击分别配对。整任务含最终复核。完成数覆盖全部尝试。
+Ridge-6 的整任务收益几乎都来自减少等待。公开 Qwen 模型的首击从 **4.87 秒变为 4.85 秒**。固定布局省两次前向，快 2.35 倍。换位后只省一次，快 1.44 倍。两组都完成了所有样本，Qwen 仅两题，无法据此判断长尾延迟和泛化能力。
 
-| 模型与对照 | 完成 / 全部 | 第一步 | 各步正确点击 | 完整任务 |
-|---|---|---|---|---|
-| 8B 方形 V → 三点 N | 31→83 / 136 | 95，588/682→179/319，3.28× | 228，857/1230→171/303，5.03× | 30，6725/9117→2111/3495，**3.19×** |
-| 8B 宽屏 A → 三点 N | 110→111 / 136 | 128，398/815→172/577，2.32× | 477，568/827→161/556，3.52× | 106，5238/6869→2315/3899，**2.26×** |
-| 32B 方形 V → 单点 N | 8→13 / 16 | 13，1450/1587→625/740，2.32× | 31，1742/2152→587/891，2.96× | 8，11462/16132→3497/4733，**3.28×** |
-| Qwen3.6-35B-A3B 网页关 → 开 | 3→3 / 6 | 4，757/785→599/648，1.26× | 6，776/2062→631/1260，1.23× | 3，3560/7763→2640/6805，**1.35×** |
+[复算图表](benchmarks/README.md) · [P50/P95、失败和机器配置](docs/LOCAL.md) · [指标计算代码](src/flashdive/metrics.py)
 
-- **样本选择会改变结论。** 8B 方形完整任务 95% 重采样区间为 2.83–3.67×，15/30 条达到 3×。去除参与选型的前 16 条，余下共同完成 24 条为 2.99×。32B 的 136 条原版基线完成 60 条，优化版仅配对前 16 条。
-- **陌生站点上的长任务更难。** 排除选型时见过的全部站点后，剩余 48 个站点有 91 条四至五步任务。8B 方形完成数由 19 增至 56，双方完成的 19 条中位耗时由 7.13 秒降至 2.49 秒，快 **2.87×**，其中 8 条达到 3×。这是[事后分组复算](experiments/host_holdout.py)，仍需新样本验证。
-- **200 ms 目标仍有差距。** 8B 方形候选在全部 549 步中正确 390 步，226 步在 200 ms 内正确，占 41.2%。50 步被拦截或未发出，109 步未到达，另有 3 条任务在点完后未通过复核。核验后实发误点为 0。原文、几何、链接与回执参与核验，纯视觉另计。
-- **退步也保留。** Qwen 原生 MTP 接受 224/268 个草稿词元，网页正确步数却从 10 降至 6，简单组全程倍率为 0.83×。Arena A1 Cups 的 32B 两局得分为 142 和 94，每侧仅一局。官方固定时长得分不能换算成加速比。
+## 历史 GPU 实验
 
-尚无足够证据证明在开放桌面上能同时实现整任务 3×、画面到正确点击 P50 ≤200 ms / P95 ≤350 ms、简单命中率 ≥99%、通用任务成功率下降 ≤2 个百分点。消费级显卡实机与原生 Windows 推理尚未验证。
+单张 RTX 6000D，GUI-Owl-1.5 Instruct，BF16。每行两边使用同一基座和同一批任务。完成数保留所有尝试。速度取**共同成功**任务的整程中位耗时之比，包含复核。不同对照的样本有重叠。
 
-## 运行路径
+| 对照条件 | 完成数 / 总数 | 共同完成 | 整任务 P50 | 加速 |
+|---|---:|---:|---:|---:|
+| 4B · 五步练习 | 7 → 8 / 8 | 7 | 7.37 → 1.77 秒 | 4.16× |
+| 8B · 方形网页，整套方案 | 31 → 83 / 136 | 30 | 6.72 → 2.11 秒 | **3.19×** |
+| 8B · 宽屏网页，拆步一致 | 110 → 111 / 136 | 106 | 5.24 → 2.32 秒 | **2.26×** |
+| 8B · 方形网页，拆步和图像预算一致，完整解码对比提前提出候选 | 80 → 83 / 136 | 79 | 2.65 → 2.38 秒 | **1.11×** |
+| 32B · 方形网页试点 | 8 → 13 / 16 | 8 | 11.46 → 3.50 秒 | 3.28× |
 
-```mermaid
-flowchart LR
-    A[用户指令或改令] --> B[更新指令代次]
-    W[隔离窗口] --> F[最新画面与帧号]
-    B --> P[模型提议]
-    F --> P
-    P --> V{原文与落点核验}
-    V -->|候选未通过| R[继续主模型计算]
-    R --> C[再次核验或拒绝]
-    V -->|通过| G{提交前检查}
-    C -->|通过| G
-    B --> G
-    F --> G
-    G -->|有效| E[受限输入与回执]
-    G -->|过期或停止| S[丢弃]
-    E --> W
-    E --> Z[最终复核]
-```
+3.19× 包含拆步、图像处理和执行链的共同变化。549 个计划步骤中，226 步在 200 毫秒内点对。可见文字、几何和回执参与核验。消费级显卡上的通用任务能否稳定提速三倍仍待验证。仓库未附历史训练头与页面快照，提供[数据复算](docs/REPRODUCE.md)、[详细计时口径](docs/MEASUREMENT.md)及[复训边界](docs/TRAINING.md)。
 
-[复现与验收](docs/REPRODUCE.md) · [架构与边界](docs/ARCHITECTURE.md) · [计时与公平性](docs/MEASUREMENT.md) · [实验源码](experiments/README.md) · [第三方许可](docs/THIRD_PARTY.md) · [Apache-2.0](LICENSE)
+## 深入阅读
 
-请仅在获授权的隔离环境中测试。禁止将本地控制面板暴露到公网。浏览器资料、原始日志、凭据和训练权重均不属于本仓库。
+- [技术报告](docs/technical-report.md) · [优化历史](docs/research/optimization-history.md) · [消融实验](docs/research/ablation-studies.md) · [失败与退步](docs/research/negative-results.md)
+- [完整 30 项探索](docs/EXPERIMENTS.md) · [架构与安全边界](docs/ARCHITECTURE.md) · [实验代码](experiments/README.md)
+- [路线图](ROADMAP.md) · [贡献指南](CONTRIBUTING.md) · [引用信息](CITATION.cff) · [许可](LICENSE) · [第三方声明](docs/THIRD_PARTY.md)
+
+仅在有授权的隔离环境中运行，控制面板只绑定本机。

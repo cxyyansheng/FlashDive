@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="410" viewBox="0 0 1040 410" role="img" aria-labelledby="title desc">
+<title id="title">CPU task time including final review</title>
+<desc id="desc">Each row compares a variant with the same reader and matched tasks. Shorter bars mean less time used relative to that baseline.</desc>
+<rect width="1040" height="410" rx="16" fill="#0e1c28"/>
+<g font-family="Arial,Helvetica,sans-serif" fill="#eef6fb">
+<text x="32" y="44" font-size="25" font-weight="bold">Time to complete and verify three clicks</text>
+<text x="1004" y="43" text-anchor="end" font-size="16" fill="#98bbc8">WINDOWS CPU  /  MEDIAN</text>
+<text x="32" y="77" font-size="17" fill="#b5cbd5">Each track spans the original time for that reader. Shorter bars are faster.</text>
+<text x="32" y="123" font-size="15" font-family="monospace" fill="#98bbc8">READER</text>
+<text x="195" y="123" font-size="15" font-family="monospace" fill="#98bbc8">CHANGE</text>
+<text x="403" y="123" font-size="15" font-family="monospace" fill="#98bbc8">TIME USED</text>
+<text x="681" y="123" font-size="15" font-family="monospace" fill="#98bbc8">BEFORE → AFTER</text>
+<text x="914" y="123" font-size="15" font-family="monospace" fill="#98bbc8">SPEEDUP</text>
+<path d="M32 139H1008" stroke="#2f4655"/>
+<text x="32" y="171" font-size="19" font-weight="bold">Ridge-6</text>
+<text x="195" y="171" font-size="18" fill="#c1d3db">Wait removed</text>
+<rect x="403" y="156" width="241" height="18" rx="4" fill="#304758"/>
+<rect x="403" y="156" width="73.01" height="18" rx="4" fill="#9cbbe5"/>
+<text x="681" y="171" font-size="18">790 → 239 ms</text>
+<text x="915" y="173" font-size="24" font-weight="bold" fill="#9cbbe5">3.30×</text>
+<path d="M32 194H1008" stroke="#2f4655"/>
+<text x="32" y="226" font-size="19" font-weight="bold">Ridge-6</text>
+<text x="195" y="226" font-size="18" fill="#c1d3db">Reuse only</text>
+<rect x="403" y="211" width="241" height="18" rx="4" fill="#304758"/>
+<rect x="403" y="211" width="240.75" height="18" rx="4" fill="#9cbbe5"/>
+<text x="681" y="226" font-size="18">790 → 789 ms</text>
+<text x="915" y="228" font-size="24" font-weight="bold" fill="#9cbbe5">1.00×</text>
+<path d="M32 249H1008" stroke="#2f4655"/>
+<text x="32" y="281" font-size="19" font-weight="bold">Ridge-6</text>
+<text x="195" y="281" font-size="18" fill="#c1d3db">Both changes</text>
+<rect x="403" y="266" width="241" height="18" rx="4" fill="#304758"/>
+<rect x="403" y="266" width="72.79" height="18" rx="4" fill="#64e5c6"/>
+<text x="681" y="281" font-size="18">790 → 238 ms</text>
+<text x="915" y="283" font-size="24" font-weight="bold" fill="#64e5c6">3.31×</text>
+<path d="M32 304H1008" stroke="#2f4655"/>
+<text x="32" y="336" font-size="19" font-weight="bold">Qwen3-VL-2B</text>
+<text x="195" y="336" font-size="18" fill="#c1d3db">Both changes</text>
+<rect x="403" y="321" width="241" height="18" rx="4" fill="#304758"/>
+<rect x="403" y="321" width="135.22" height="18" rx="4" fill="#64e5c6"/>
+<text x="681" y="336" font-size="18">17.98 → 10.09 s</text>
+<text x="915" y="338" font-size="24" font-weight="bold" fill="#64e5c6">1.78×</text>
+<text x="32" y="387" font-size="17" fill="#b5cbd5">All tasks verified on both sides. Ridge-6 · 12 pairs      /      Qwen3-VL-2B · 2 pairs</text>
+</g></svg>

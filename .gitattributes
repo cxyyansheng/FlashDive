@@ -5,3 +5,7 @@
 *.html text eol=lf
 *.csv text eol=lf
 *.json text eol=lf
+*.svg text eol=lf
+*.jsonl text eol=lf
+*.mp4 binary
+*.png binary

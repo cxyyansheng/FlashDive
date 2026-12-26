@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Please cite the software version and identify the experiment or benchmark you used."
+title: "FlashDive"
+type: software
+authors:
+  - name: "FlashDive contributors"
+version: "0.2.0"
+repository-code: "https://github.com/cxyyansheng/FlashDive"
+license: Apache-2.0
