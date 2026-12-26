@@ -1,0 +1,144 @@
+{
+  "control": [
+    {
+      "level": 0,
+      "aggregate": {
+        "draft_tokens": 0,
+        "accepted_tokens": 0,
+        "prompt_tokens": 163716,
+        "generated_tokens": 559,
+        "prefix_hits": 82368
+      },
+      "phases": {
+        "Pixels": {
+          "draft_tokens": 0,
+          "accepted_tokens": 0,
+          "prompt_tokens": 9713,
+          "generated_tokens": 99,
+          "prefix_hits": 0
+        },
+        "Easy": {
+          "draft_tokens": 0,
+          "accepted_tokens": 0,
+          "prompt_tokens": 47425,
+          "generated_tokens": 188,
+          "prefix_hits": 25344
+        },
+        "Web": {
+          "draft_tokens": 0,
+          "accepted_tokens": 0,
+          "prompt_tokens": 106578,
+          "generated_tokens": 272,
+          "prefix_hits": 57024
+        }
+      }
+    },
+    {
+      "level": 1,
+      "aggregate": {
+        "draft_tokens": 268,
+        "accepted_tokens": 224,
+        "prompt_tokens": 133687,
+        "generated_tokens": 512,
+        "prefix_hits": 64416
+      },
+      "phases": {
+        "Pixels": {
+          "draft_tokens": 54,
+          "accepted_tokens": 41,
+          "prompt_tokens": 9713,
+          "generated_tokens": 105,
+          "prefix_hits": 0
+        },
+        "Easy": {
+          "draft_tokens": 85,
+          "accepted_tokens": 78,
+          "prompt_tokens": 41911,
+          "generated_tokens": 166,
+          "prefix_hits": 19008
+        },
+        "Web": {
+          "draft_tokens": 129,
+          "accepted_tokens": 105,
+          "prompt_tokens": 82063,
+          "generated_tokens": 241,
+          "prefix_hits": 45408
+        }
+      }
+    }
+  ],
+  "images": [
+    {
+      "id": 0,
+      "screen": 0,
+      "off_ms": 425.167,
+      "on_ms": 489.451,
+      "off_ok": true,
+      "on_ok": true,
+      "moved": true
+    },
+    {
+      "id": 1,
+      "screen": 1,
+      "off_ms": 667.354,
+      "on_ms": 1599.45,
+      "off_ok": false,
+      "on_ok": false,
+      "moved": true
+    },
+    {
+      "id": 2,
+      "screen": 1,
+      "off_ms": 375.809,
+      "on_ms": 399.523,
+      "off_ok": true,
+      "on_ok": true,
+      "moved": false
+    },
+    {
+      "id": 3,
+      "screen": 2,
+      "off_ms": 437.434,
+      "on_ms": 466.945,
+      "off_ok": false,
+      "on_ok": false,
+      "moved": true
+    },
+    {
+      "id": 4,
+      "screen": 2,
+      "off_ms": 422.858,
+      "on_ms": 413.642,
+      "off_ok": true,
+      "on_ok": true,
+      "moved": false
+    },
+    {
+      "id": 5,
+      "screen": 2,
+      "off_ms": 424.83,
+      "on_ms": 437.631,
+      "off_ok": true,
+      "on_ok": true,
+      "moved": true
+    },
+    {
+      "id": 6,
+      "screen": 2,
+      "off_ms": 405.78,
+      "on_ms": 448.187,
+      "off_ok": false,
+      "on_ok": false,
+      "moved": false
+    },
+    {
+      "id": 7,
+      "screen": 3,
+      "off_ms": 439.353,
+      "on_ms": 553.436,
+      "off_ok": false,
+      "on_ok": false,
+      "moved": true
+    }
+  ]
+}

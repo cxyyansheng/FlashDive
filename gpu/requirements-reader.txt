@@ -1,0 +1,2 @@
+# Optional headless reader only. Uses an existing Chromium executable or Playwright's own browser.
+playwright==1.66.1

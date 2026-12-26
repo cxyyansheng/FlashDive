@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FlashDive · 桌面助手</title>
+<link rel="stylesheet" href="/panel.css">
+<script src="/panel.js" defer></script>
+<script src="/speech.js" defer></script>
+</head>
+<body>
+<header class="wrap">
+  <div class="brand"><span class="logo">↖</span><div><b>MiniSkydive Lab</b><span>桌面助手</span></div></div>
+  <div class="bar"><button id="close">退出助手</button><button id="stop">■　停止　<kbd>Esc</kbd></button></div>
+</header>
+<main class="wrap">
+  <section class="screen card">
+    <div class="chooser" id="chooser" hidden>
+      <label for="workspace">切换窗口</label>
+      <select id="workspace" title="切换会关闭当前临时窗口"></select>
+      <small>切换后关闭当前窗口</small>
+    </div>
+    <div class="bar top"><b id="title">正在连接</b><button id="home">返回首页</button></div>
+    <div id="photoBox" hidden>
+      <label for="photoFile">只选择允许本地服务处理的图片，请先遮住隐私信息。</label>
+      <div class="upload">
+        <input type="file" id="photoFile" accept="image/jpeg,image/png,image/webp">
+        <button id="upload" disabled>发送到本地服务</button>
+      </div>
+      <small id="uploadNote">支持 PNG、JPEG 和 WebP。仅选择文件不会上传。</small>
+    </div>
+    <div class="display"><div class="canvas"><img id="frame" alt="受控窗口的当前画面"><span id="marker" hidden></span></div></div>
+    <div class="bar meta"><span id="site"></span><span id="mode"></span></div>
+  </section>
+  <section class="card entry">
+    <div class="bar top"><h1 id="actionTitle">想做什么？</h1><span id="status" role="status">连接中</span></div>
+    <div id="visual" hidden>
+      <label for="method">操作方式</label>
+      <select id="method" aria-describedby="how">
+        <option value="text">日常 · 原文和语义</option>
+        <option value="confirm">截图 · 逐步确认</option>
+        <option id="controls" value="controls" hidden disabled>MiniSkydive · 控件定位与模型复核</option>
+        <option id="checked" value="checked">截图 · 原文核验后点击</option>
+      </select>
+      <small id="how"></small>
+    </div>
+    <div id="scaleBox" hidden>
+      <label for="scale">定位方式</label>
+      <select id="scale">
+        <option value="direct">直接定位 · 适合连续提问</option>
+        <option value="quick">快速放大 · 先看全图再看局部</option>
+        <option value="detail">精细放大 · 适合密集的小图标</option>
+      </select>
+    </div>
+    <section id="voiceBox" hidden>
+      <div class="bar"><button id="speak" aria-pressed="false">说话并中断</button>
+        <button id="speechApply" hidden>填入指令</button></div>
+      <small id="speechText" role="status">按下先取消旧步骤。说「打开阅读设置」等短句，核对后手动执行。</small>
+      <small>仅在点按后采音，音频由本地服务识别，不保存录音。紧急停止请按 Esc。</small>
+    </section>
+    <label id="commandLabel" for="command">输入指令，可用「然后」连接多个动作</label>
+    <textarea id="command" rows="3" maxlength="480" placeholder="例如，打开“阅读设置”，然后点“大号字体”"></textarea>
+    <button id="send" class="primary"><span id="verb">执行指令</span> <span>↵</span></button>
+    <div id="switchCommand" hidden>
+      <label for="newCommand">执行中改令</label>
+      <textarea id="newCommand" maxlength="480" rows="1" placeholder="点「阅读设置」"></textarea>
+      <div class="bar"><small id="prior"></small><button id="redirect" disabled>改令</button></div>
+    </div>
+    <div id="confirm" hidden>
+      <b id="proposal"></b><p id="detail"></p>
+      <div class="bar"><button id="deny">取消</button><button id="allow" class="primary">确认这一步</button></div>
+    </div>
+    <div id="examples" class="chips"></div>
+    <p id="hint" aria-live="polite"></p>
+    <figure id="lens" hidden>
+      <canvas id="closeup" width="640" height="300" aria-label="模型建议位置的局部放大"></canvas>
+      <figcaption>十字中心是建议落点，灰色区域超出原图。</figcaption>
+    </figure>
+    <section class="trail" id="trail">
+      <div class="bar"><h2>本次操作</h2><span id="taskTotal"></span></div>
+      <div id="timing" hidden>
+        <div class="counts">
+          <div><small>200 毫秒内</small><b id="within"></b></div>
+          <div><small>中位数</small><b id="p50"></b></div>
+          <div><small>P95</small><b id="p95"></b></div>
+        </div>
+        <small id="timingNote"></small>
+      </div>
+      <ol id="log"></ol>
+    </section>
+    <details id="choices">
+      <summary>可见选项</summary>
+      <small>点选只填入指令。按住 Shift 点选，或勾选下方选项，可用「然后」接着添加。</small>
+      <label class="append"><input id="append" type="checkbox"> 追加到当前指令</label>
+      <div id="options" class="chips"></div>
+    </details>
+  </section>
+</main>
+<footer class="wrap"><span id="model">仅访问本次会话创建的独立窗口</span><span>仅操作隔离窗口。退出助手不会关闭主机。</span></footer>
+</body>
+</html>

@@ -1,0 +1,13 @@
+# CPU integration checks. No model or GPU runtime. Python 3.12, Windows x64.
+-r requirements-reader.txt
+pytest==9.2.0
+pytest-asyncio==1.5.0
+Pillow==13.0.0
+numpy==2.5.5
+starlette==1.11.2
+uvicorn==0.58.0
+python-multipart==0.0.37
+httpx==0.28.1
+pydantic==2.14.4
+# Required at import time by the upstream text runtime, even with MockASR.
+websockets==17.4

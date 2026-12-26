@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'">
+<title>FlashDive • Isolated input test</title>
+<style>
+* {box-sizing:border-box}
+body {margin:0;width:640px;height:800px;background:#0e1820;color:#f0f5fa;font:18px Arial,sans-serif;
+ --accent:#ffc17d;overflow:hidden;border-right:1px solid #30424e}
+body.fast {--accent:#53e0be;background:#0a2024}
+header, footer, .line {position:absolute;left:40px;right:40px;display:flex;align-items:center;justify-content:space-between}
+header {top:30px} h1 {margin:0;font-size:32px;letter-spacing:-1px}
+b, #timer, #progress {font-variant-numeric:tabular-nums;color:var(--accent)}
+#timer {font:700 32px monospace}
+#meta {position:absolute;top:80px;left:40px;font:16px monospace;color:#aec1cc}
+.line {top:132px;padding-top:16px;border-top:1px solid #3d4a51;font-size:20px}
+#goal {font: bold 31px monospace}
+#keys {position:absolute;inset:208px 80px auto;border:1px solid #304e59;border-radius:22px;height:320px}
+button,.receipt {position:absolute;padding:0;border:0;width:128px;height:128px;border-radius:16px;overflow:hidden}
+button {background:#f2f5f9;cursor:pointer}
+button:focus{outline:none}
+button.last {box-shadow:0 0 0 6px var(--accent)}
+canvas {display:block}
+.receipt {top:576px;border:1px dashed #48606a;display:flex;justify-content:center;align-items:center;color:#80939d}
+.receipt.filled {border:0}
+.caption {position:absolute;left:96px;top:545px;color:#afc3cb;font-size:14px;letter-spacing:2px;font-weight:bold}
+footer {bottom:31px;padding-top:19px;border-top:1px solid #3d4a51;color:#b7cad2;font-size:17px}
+#state {font-size:20px;font-weight:700;color:var(--accent)}
+</style>
+<body>
+<header><h1 id="arm"></h1><strong id="timer">0.000 s</strong></header>
+<div id="meta"></div>
+<div class="line"><span>Press in order</span><strong id="goal"></strong><b id="progress">0 / 3</b></div>
+<div id="keys"></div><div class="caption">VERIFIED INPUTS</div>
+<footer><span id="state">Ready</span><span id="profile"></span></footer>
+<script>
+'use strict'
+const $=id=>document.getElementById(id)
+const canvas=(label,dx,dy,size)=>{
+  const c=document.createElement('canvas')
+  c.width=c.height=128
+  const k=c.getContext('2d')
+  k.fillStyle='#f2f5f9'
+  k.fillRect(0,0,128,128)
+  k.font='bold '+size+'px Arial, sans-serif'
+  k.textAlign='center'
+  k.textBaseline='middle'
+  k.fillStyle='#10283c'
+  k.fillText(String(label),64+dx,68+dy)
+  return c
+}
+window.training=spec=>spec.map(v=>canvas(...v).toDataURL('image/png').split(',')[1])
+let active=false, t0=0, events=[], epoch=0, target=[], layout=[], pending=false
+const cx=i=>96+160*(i%3), cy=i=>224+160*Math.floor(i/3)
+function paint(){
+  document.querySelectorAll('button').forEach(n=>n.remove())
+  layout[epoch].forEach((v,i)=>{
+    const b=document.createElement('button')
+    b.style.left=cx(i)+'px'
+    b.style.top=cy(i)+'px'
+    const node=canvas(...v)
+    b.append(node)
+    b.onclick=e=>{
+      if(!e.isTrusted || !active || events.length>=3 || pending) return
+      const ok=v[0]===target[events.length]
+      events.push({ok, slot:i, x:e.clientX, y:e.clientY, at:performance.now()-t0, trusted:e.isTrusted})
+      if(!ok){active=false;$('state').textContent='Unexpected input';return}
+      document.querySelectorAll('button').forEach(btn=>btn.classList.remove('last'))
+      b.classList.add('last')
+      const card=$('receipt'+(events.length-1))
+      card.classList.add('filled')
+      card.replaceChildren(canvas(...v))
+      $('progress').textContent=events.length+' / 3'
+      if(events.length===3){$('state').textContent='Checking result'}
+      else if(epoch===0 && layout.length===2 && events.length===1){epoch++;paint()}
+      pending=true
+    }
+    document.body.append(b)
+  })
+}
+window.prepare=({goal,boards,arm,model,profile})=>{
+  t0=0;events=[];target=goal;layout=boards;epoch=0;active=false;pending=false
+  document.body.classList.toggle('fast',arm==='FlashDive')
+  $('arm').textContent=arm
+  $('meta').textContent=model
+  $('profile').textContent=profile
+  $('goal').textContent=target.join(' → ')
+  $('state').textContent='Ready'
+  $('progress').textContent='0 / 3'
+  $('timer').textContent='0.000 s'
+  document.querySelectorAll('.receipt').forEach(n=>n.remove())
+  for(let i=0;i<3;i++){
+    const c=document.createElement('div')
+    c.className='receipt';c.id='receipt'+i;c.textContent='Step '+(i+1)
+    c.style.left=cx(i)+'px'
+    document.body.append(c)
+  }
+  paint()
+}
+function clock(){
+  if(!active)return
+  $('timer').textContent=((performance.now()-t0)/1000).toFixed(3)+' s'
+  requestAnimationFrame(clock)
+}
+window.begin=()=>{
+  t0=performance.now();active=true
+  $('state').textContent='Running'
+  clock()
+  return (performance.timeOrigin+t0)/1000
+}
+window.ack=()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  pending=false;resolve(events.at(-1))
+})))
+window.guard=([i,v,n])=>{
+ const b=document.querySelectorAll('button')[i]
+ return !!b && active && !pending && v===epoch && n===events.length &&
+        b.contains(document.elementFromPoint(cx(i)+64,cy(i)+64))
+}
+window.version=()=>epoch
+window.finish=([success,ms])=>{
+  active=false
+  $('state').textContent=success?'Verified  ✓':'Stopped'
+  $('timer').textContent=(ms/1000).toFixed(3)+' s'
+  return events
+}
+</script>
+</body></html>

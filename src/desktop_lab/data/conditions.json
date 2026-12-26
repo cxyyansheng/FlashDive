@@ -1,0 +1,812 @@
+[
+  {
+    "series": "w032-sqweb8-v",
+    "model": "mPLUG/GUI-Owl-1.5-8B-Instruct",
+    "precision": "bf16",
+    "method": "V",
+    "origin": "w032",
+    "config_digest": "e36c10d2850778887b13b6874174c669773be7e1f024e9d1d04f02315674ad0a",
+    "cohort_digest": "c3ba972ce6e277d39a81da4b699a916ed0a3d307074821731fb4dc5b65cb901e",
+    "runtime": {
+      "torch": "2.11.0",
+      "transformers": "4.57.6",
+      "vllm": "0.23.0"
+    },
+    "worker": {
+      "safetensors": "0.8.0",
+      "torch": "2.8.0+cu128",
+      "transformers": "4.57.6"
+    },
+    "revision": "06d5faecff74840bab2be2425e9c42667a5d04fc"
+  },
+  {
+    "series": "w111-three8-n",
+    "model": "mPLUG/GUI-Owl-1.5-8B-Instruct",
+    "precision": "bf16",
+    "method": "N",
+    "origin": "w111",
+    "config_digest": "e36c10d2850778887b13b6874174c669773be7e1f024e9d1d04f02315674ad0a",
+    "cohort_digest": "c3ba972ce6e277d39a81da4b699a916ed0a3d307074821731fb4dc5b65cb901e",
+    "runtime": {
+      "torch": "2.11.0",
+      "transformers": "4.57.6",
+      "vllm": "0.23.0"
+    },
+    "worker": {
+      "safetensors": "0.8.0",
+      "torch": "2.8.0+cu128",
+      "transformers": "4.57.6"
+    },
+    "revision": "06d5faecff74840bab2be2425e9c42667a5d04fc"
+  },
+  {
+    "series": "w074-cutsq8-n",
+    "model": "mPLUG/GUI-Owl-1.5-8B-Instruct",
+    "precision": "bf16",
+    "method": "N",
+    "origin": "w074",
+    "config_digest": "e36c10d2850778887b13b6874174c669773be7e1f024e9d1d04f02315674ad0a",
+    "cohort_digest": "c3ba972ce6e277d39a81da4b699a916ed0a3d307074821731fb4dc5b65cb901e",
+    "runtime": {
+      "torch": "2.11.0",
+      "transformers": "4.57.6",
+      "vllm": "0.23.0"
+    },
+    "worker": {
+      "safetensors": "0.8.0",
+      "torch": "2.8.0+cu128",
+      "transformers": "4.57.6"
+    },
+    "revision": "06d5faecff74840bab2be2425e9c42667a5d04fc"
+  },
+  {
+    "series": "w048-pair8-a",
+    "model": "mPLUG/GUI-Owl-1.5-8B-Instruct",
+    "precision": "bf16",
+    "method": "A",
+    "origin": "w048",
+    "config_digest": "e36c10d2850778887b13b6874174c669773be7e1f024e9d1d04f02315674ad0a",
+    "cohort_digest": "c3ba972ce6e277d39a81da4b699a916ed0a3d307074821731fb4dc5b65cb901e",
+    "runtime": {
+      "torch": "2.11.0",
+      "transformers": "4.57.6",
+      "vllm": "0.23.0"
+    },
+    "worker": {
+      "safetensors": "0.8.0",
+      "torch": "2.8.0+cu128",
+      "transformers": "4.57.6"
+    },
+    "revision": "06d5faecff74840bab2be2425e9c42667a5d04fc"
+  },
+  {
+    "series": "w114-threewide8-n",
+    "model": "mPLUG/GUI-Owl-1.5-8B-Instruct",
+    "precision": "bf16",
+    "method": "N",
+    "origin": "w114",
+    "config_digest": "e36c10d2850778887b13b6874174c669773be7e1f024e9d1d04f02315674ad0a",
+    "cohort_digest": "c3ba972ce6e277d39a81da4b699a916ed0a3d307074821731fb4dc5b65cb901e",
+    "runtime": {
+      "torch": "2.11.0",
+      "transformers": "4.57.6",
+      "vllm": "0.23.0"
+    },
+    "worker": {
+      "safetensors": "0.8.0",
+      "torch": "2.8.0+cu128",
+      "transformers": "4.57.6"
+    },
+    "revision": "06d5faecff74840bab2be2425e9c42667a5d04fc"
+  },
+  {
+    "series": "w047-sealedsq8-v",
+    "model": "mPLUG/GUI-Owl-1.5-8B-Instruct",
+    "precision": "bf16",
+    "method": "V",
+    "origin": "w047",
+    "config_digest": "e36c10d2850778887b13b6874174c669773be7e1f024e9d1d04f02315674ad0a",
+    "cohort_digest": "c3ba972ce6e277d39a81da4b699a916ed0a3d307074821731fb4dc5b65cb901e",
+    "runtime": {
+      "torch": "2.11.0",
+      "transformers": "4.57.6",
+      "vllm": "0.23.0"
+    },
+    "worker": {
+      "safetensors": "0.8.0",
+      "torch": "2.8.0+cu128",
+      "transformers": "4.57.6"
+    },
+    "revision": "06d5faecff74840bab2be2425e9c42667a5d04fc"
+  },
+  {
+    "series": "w112-threeseal8-n",
+    "model": "mPLUG/GUI-Owl-1.5-8B-Instruct",
+    "precision": "bf16",
+    "method": "N",
+    "origin": "w112",
+    "config_digest": "e36c10d2850778887b13b6874174c669773be7e1f024e9d1d04f02315674ad0a",
+    "cohort_digest": "c3ba972ce6e277d39a81da4b699a916ed0a3d307074821731fb4dc5b65cb901e",
+    "runtime": {
+      "torch": "2.11.0",
+      "transformers": "4.57.6",
+      "vllm": "0.23.0"
+    },
+    "worker": {
+      "safetensors": "0.8.0",
+      "torch": "2.8.0+cu128",
+      "transformers": "4.57.6"
+    },
+    "revision": "06d5faecff74840bab2be2425e9c42667a5d04fc"
+  },
+  {
+    "series": "w047-sealed8-a",
+    "model": "mPLUG/GUI-Owl-1.5-8B-Instruct",
+    "precision": "bf16",
+    "method": "A",
+    "origin": "w047",
+    "config_digest": "e36c10d2850778887b13b6874174c669773be7e1f024e9d1d04f02315674ad0a",
+    "cohort_digest": "c3ba972ce6e277d39a81da4b699a916ed0a3d307074821731fb4dc5b65cb901e",
+    "runtime": {
+      "torch": "2.11.0",
+      "transformers": "4.57.6",
+      "vllm": "0.23.0"
+    },
+    "worker": {
+      "safetensors": "0.8.0",
+      "torch": "2.8.0+cu128",
+      "transformers": "4.57.6"
+    },
+    "revision": "06d5faecff74840bab2be2425e9c42667a5d04fc"
+  },
+  {
+    "series": "w115-threesealw8-n",
+    "model": "mPLUG/GUI-Owl-1.5-8B-Instruct",
+    "precision": "bf16",
+    "method": "N",
+    "origin": "w115",
+    "config_digest": "e36c10d2850778887b13b6874174c669773be7e1f024e9d1d04f02315674ad0a",
+    "cohort_digest": "c3ba972ce6e277d39a81da4b699a916ed0a3d307074821731fb4dc5b65cb901e",
+    "runtime": {
+      "torch": "2.11.0",
+      "transformers": "4.57.6",
+      "vllm": "0.23.0"
+    },
+    "worker": {
+      "safetensors": "0.8.0",
+      "torch": "2.8.0+cu128",
+      "transformers": "4.57.6"
+    },
+    "revision": "06d5faecff74840bab2be2425e9c42667a5d04fc"
+  },
+  {
+    "series": "w132-sqweb32-v",
+    "model": "mPLUG/GUI-Owl-1.5-32B-Instruct",
+    "precision": "bf16",
+    "method": "V",
+    "origin": "w132",
+    "config_digest": "9449ddc95cd918dce3c9f170a8ab2757bb7daa4fe7aa25ec4e7cd5bf1d4a8590",
+    "cohort_digest": "c3ba972ce6e277d39a81da4b699a916ed0a3d307074821731fb4dc5b65cb901e",
+    "runtime": {
+      "torch": "2.11.0",
+      "transformers": "4.57.6",
+      "vllm": "0.23.0"
+    },
+    "worker": {
+      "safetensors": "0.8.0",
+      "torch": "2.8.0+cu128",
+      "transformers": "4.57.6"
+    },
+    "revision": "6154cc22f19e7375994707986c1bd459e29621ac"
+  },
+  {
+    "series": "w106-pointplain32-n",
+    "model": "mPLUG/GUI-Owl-1.5-32B-Instruct",
+    "precision": "bf16",
+    "method": "N",
+    "origin": "w106",
+    "config_digest": "9449ddc95cd918dce3c9f170a8ab2757bb7daa4fe7aa25ec4e7cd5bf1d4a8590",
+    "cohort_digest": "c3ba972ce6e277d39a81da4b699a916ed0a3d307074821731fb4dc5b65cb901e",
+    "runtime": {
+      "torch": "2.11.0",
+      "transformers": "4.57.6",
+      "vllm": "0.23.0"
+    },
+    "worker": {
+      "safetensors": "0.8.0",
+      "torch": "2.8.0+cu128",
+      "transformers": "4.57.6"
+    },
+    "revision": "6154cc22f19e7375994707986c1bd459e29621ac"
+  },
+  {
+    "series": "w123-settle32-v",
+    "model": "mPLUG/GUI-Owl-1.5-32B-Instruct",
+    "precision": "bf16",
+    "method": "V",
+    "origin": "w123",
+    "config_digest": "9449ddc95cd918dce3c9f170a8ab2757bb7daa4fe7aa25ec4e7cd5bf1d4a8590",
+    "cohort_digest": "c3ba972ce6e277d39a81da4b699a916ed0a3d307074821731fb4dc5b65cb901e",
+    "runtime": {
+      "torch": "2.11.0",
+      "transformers": "4.57.6",
+      "vllm": "0.23.0"
+    },
+    "worker": {
+      "safetensors": "0.8.0",
+      "torch": "2.8.0+cu128",
+      "transformers": "4.57.6"
+    },
+    "revision": "6154cc22f19e7375994707986c1bd459e29621ac"
+  },
+  {
+    "series": "w123-alignsq32-a",
+    "model": "mPLUG/GUI-Owl-1.5-32B-Instruct",
+    "precision": "bf16",
+    "method": "A",
+    "origin": "w123",
+    "config_digest": "9449ddc95cd918dce3c9f170a8ab2757bb7daa4fe7aa25ec4e7cd5bf1d4a8590",
+    "cohort_digest": "c3ba972ce6e277d39a81da4b699a916ed0a3d307074821731fb4dc5b65cb901e",
+    "runtime": {
+      "torch": "2.11.0",
+      "transformers": "4.57.6",
+      "vllm": "0.23.0"
+    },
+    "worker": {
+      "safetensors": "0.8.0",
+      "torch": "2.8.0+cu128",
+      "transformers": "4.57.6"
+    },
+    "revision": "6154cc22f19e7375994707986c1bd459e29621ac"
+  },
+  {
+    "series": "w131-pair32-a",
+    "model": "mPLUG/GUI-Owl-1.5-32B-Instruct",
+    "precision": "bf16",
+    "method": "A",
+    "origin": "w131",
+    "config_digest": "9449ddc95cd918dce3c9f170a8ab2757bb7daa4fe7aa25ec4e7cd5bf1d4a8590",
+    "cohort_digest": "c3ba972ce6e277d39a81da4b699a916ed0a3d307074821731fb4dc5b65cb901e",
+    "runtime": {
+      "torch": "2.11.0",
+      "transformers": "4.57.6",
+      "vllm": "0.23.0"
+    },
+    "worker": {
+      "safetensors": "0.8.0",
+      "torch": "2.8.0+cu128",
+      "transformers": "4.57.6"
+    },
+    "revision": "6154cc22f19e7375994707986c1bd459e29621ac"
+  },
+  {
+    "series": "w130-stock32-a",
+    "model": "mPLUG/GUI-Owl-1.5-32B-Instruct",
+    "precision": "bf16",
+    "method": "A",
+    "origin": "w130",
+    "config_digest": "9449ddc95cd918dce3c9f170a8ab2757bb7daa4fe7aa25ec4e7cd5bf1d4a8590",
+    "cohort_digest": "c3ba972ce6e277d39a81da4b699a916ed0a3d307074821731fb4dc5b65cb901e",
+    "runtime": {
+      "torch": "2.11.0",
+      "transformers": "4.57.6",
+      "vllm": "0.23.0"
+    },
+    "worker": {
+      "safetensors": "0.8.0",
+      "torch": "2.8.0+cu128",
+      "transformers": "4.57.6"
+    },
+    "revision": "6154cc22f19e7375994707986c1bd459e29621ac"
+  },
+  {
+    "series": "w032-sqweb8-t",
+    "model": "mPLUG/GUI-Owl-1.5-8B-Instruct",
+    "precision": "bf16",
+    "method": "T",
+    "origin": "w032",
+    "config_digest": "e36c10d2850778887b13b6874174c669773be7e1f024e9d1d04f02315674ad0a",
+    "cohort_digest": "c3ba972ce6e277d39a81da4b699a916ed0a3d307074821731fb4dc5b65cb901e",
+    "runtime": {
+      "torch": "2.11.0",
+      "transformers": "4.57.6",
+      "vllm": "0.23.0"
+    },
+    "worker": {
+      "safetensors": "0.8.0",
+      "torch": "2.8.0+cu128",
+      "transformers": "4.57.6"
+    },
+    "revision": "06d5faecff74840bab2be2425e9c42667a5d04fc"
+  },
+  {
+    "series": "w076-scoutsq8-t",
+    "model": "mPLUG/GUI-Owl-1.5-8B-Instruct",
+    "precision": "bf16",
+    "method": "T",
+    "origin": "w076",
+    "config_digest": "e36c10d2850778887b13b6874174c669773be7e1f024e9d1d04f02315674ad0a",
+    "cohort_digest": "c3ba972ce6e277d39a81da4b699a916ed0a3d307074821731fb4dc5b65cb901e",
+    "runtime": {
+      "torch": "2.11.0",
+      "transformers": "4.57.6",
+      "vllm": "0.23.0"
+    },
+    "worker": {
+      "safetensors": "0.8.0",
+      "torch": "2.8.0+cu128",
+      "transformers": "4.57.6"
+    },
+    "revision": "06d5faecff74840bab2be2425e9c42667a5d04fc"
+  },
+  {
+    "series": "w048-pair8-t",
+    "model": "mPLUG/GUI-Owl-1.5-8B-Instruct",
+    "precision": "bf16",
+    "method": "T",
+    "origin": "w048",
+    "config_digest": "e36c10d2850778887b13b6874174c669773be7e1f024e9d1d04f02315674ad0a",
+    "cohort_digest": "c3ba972ce6e277d39a81da4b699a916ed0a3d307074821731fb4dc5b65cb901e",
+    "runtime": {
+      "torch": "2.11.0",
+      "transformers": "4.57.6",
+      "vllm": "0.23.0"
+    },
+    "worker": {
+      "safetensors": "0.8.0",
+      "torch": "2.8.0+cu128",
+      "transformers": "4.57.6"
+    },
+    "revision": "06d5faecff74840bab2be2425e9c42667a5d04fc"
+  },
+  {
+    "series": "w048-pair8-g",
+    "model": "mPLUG/GUI-Owl-1.5-8B-Instruct",
+    "precision": "bf16",
+    "method": "G",
+    "origin": "w048",
+    "config_digest": "e36c10d2850778887b13b6874174c669773be7e1f024e9d1d04f02315674ad0a",
+    "cohort_digest": "c3ba972ce6e277d39a81da4b699a916ed0a3d307074821731fb4dc5b65cb901e",
+    "runtime": {
+      "torch": "2.11.0",
+      "transformers": "4.57.6",
+      "vllm": "0.23.0"
+    },
+    "worker": {
+      "safetensors": "0.8.0",
+      "torch": "2.8.0+cu128",
+      "transformers": "4.57.6"
+    },
+    "revision": "06d5faecff74840bab2be2425e9c42667a5d04fc"
+  },
+  {
+    "series": "w077-cutreg8-n",
+    "model": "mPLUG/GUI-Owl-1.5-8B-Instruct",
+    "precision": "bf16",
+    "method": "N",
+    "origin": "w077",
+    "config_digest": "e36c10d2850778887b13b6874174c669773be7e1f024e9d1d04f02315674ad0a",
+    "cohort_digest": "c3ba972ce6e277d39a81da4b699a916ed0a3d307074821731fb4dc5b65cb901e",
+    "runtime": {
+      "torch": "2.11.0",
+      "transformers": "4.57.6",
+      "vllm": "0.23.0"
+    },
+    "worker": {
+      "safetensors": "0.8.0",
+      "torch": "2.8.0+cu128",
+      "transformers": "4.57.6"
+    },
+    "revision": "06d5faecff74840bab2be2425e9c42667a5d04fc"
+  },
+  {
+    "series": "w078-cutsealsq8-n",
+    "model": "mPLUG/GUI-Owl-1.5-8B-Instruct",
+    "precision": "bf16",
+    "method": "N",
+    "origin": "w078",
+    "config_digest": "e36c10d2850778887b13b6874174c669773be7e1f024e9d1d04f02315674ad0a",
+    "cohort_digest": "c3ba972ce6e277d39a81da4b699a916ed0a3d307074821731fb4dc5b65cb901e",
+    "runtime": {
+      "torch": "2.11.0",
+      "transformers": "4.57.6",
+      "vllm": "0.23.0"
+    },
+    "worker": {
+      "safetensors": "0.8.0",
+      "torch": "2.8.0+cu128",
+      "transformers": "4.57.6"
+    },
+    "revision": "06d5faecff74840bab2be2425e9c42667a5d04fc"
+  },
+  {
+    "series": "w078-cutseal8-n",
+    "model": "mPLUG/GUI-Owl-1.5-8B-Instruct",
+    "precision": "bf16",
+    "method": "N",
+    "origin": "w078",
+    "config_digest": "e36c10d2850778887b13b6874174c669773be7e1f024e9d1d04f02315674ad0a",
+    "cohort_digest": "c3ba972ce6e277d39a81da4b699a916ed0a3d307074821731fb4dc5b65cb901e",
+    "runtime": {
+      "torch": "2.11.0",
+      "transformers": "4.57.6",
+      "vllm": "0.23.0"
+    },
+    "worker": {
+      "safetensors": "0.8.0",
+      "torch": "2.8.0+cu128",
+      "transformers": "4.57.6"
+    },
+    "revision": "06d5faecff74840bab2be2425e9c42667a5d04fc"
+  },
+  {
+    "series": "w067-sqweb32-v",
+    "model": "mPLUG/GUI-Owl-1.5-32B-Instruct",
+    "precision": "bf16",
+    "method": "V",
+    "origin": "w067",
+    "config_digest": "9449ddc95cd918dce3c9f170a8ab2757bb7daa4fe7aa25ec4e7cd5bf1d4a8590",
+    "cohort_digest": "c3ba972ce6e277d39a81da4b699a916ed0a3d307074821731fb4dc5b65cb901e",
+    "runtime": {
+      "torch": "2.11.0",
+      "transformers": "4.57.6",
+      "vllm": "0.23.0"
+    },
+    "worker": {
+      "safetensors": "0.8.0",
+      "torch": "2.8.0+cu128",
+      "transformers": "4.57.6"
+    },
+    "revision": "6154cc22f19e7375994707986c1bd459e29621ac"
+  },
+  {
+    "series": "w067-sqweb32-t",
+    "model": "mPLUG/GUI-Owl-1.5-32B-Instruct",
+    "precision": "bf16",
+    "method": "T",
+    "origin": "w067",
+    "config_digest": "9449ddc95cd918dce3c9f170a8ab2757bb7daa4fe7aa25ec4e7cd5bf1d4a8590",
+    "cohort_digest": "c3ba972ce6e277d39a81da4b699a916ed0a3d307074821731fb4dc5b65cb901e",
+    "runtime": {
+      "torch": "2.11.0",
+      "transformers": "4.57.6",
+      "vllm": "0.23.0"
+    },
+    "worker": {
+      "safetensors": "0.8.0",
+      "torch": "2.8.0+cu128",
+      "transformers": "4.57.6"
+    },
+    "revision": "6154cc22f19e7375994707986c1bd459e29621ac"
+  },
+  {
+    "series": "w069-stock32-a",
+    "model": "mPLUG/GUI-Owl-1.5-32B-Instruct",
+    "precision": "bf16",
+    "method": "A",
+    "origin": "w069",
+    "config_digest": "9449ddc95cd918dce3c9f170a8ab2757bb7daa4fe7aa25ec4e7cd5bf1d4a8590",
+    "cohort_digest": "c3ba972ce6e277d39a81da4b699a916ed0a3d307074821731fb4dc5b65cb901e",
+    "runtime": {
+      "torch": "2.11.0",
+      "transformers": "4.57.6",
+      "vllm": "0.23.0"
+    },
+    "worker": {
+      "safetensors": "0.8.0",
+      "torch": "2.8.0+cu128",
+      "transformers": "4.57.6"
+    },
+    "revision": "6154cc22f19e7375994707986c1bd459e29621ac"
+  },
+  {
+    "series": "w069-stock32-t",
+    "model": "mPLUG/GUI-Owl-1.5-32B-Instruct",
+    "precision": "bf16",
+    "method": "T",
+    "origin": "w069",
+    "config_digest": "9449ddc95cd918dce3c9f170a8ab2757bb7daa4fe7aa25ec4e7cd5bf1d4a8590",
+    "cohort_digest": "c3ba972ce6e277d39a81da4b699a916ed0a3d307074821731fb4dc5b65cb901e",
+    "runtime": {
+      "torch": "2.11.0",
+      "transformers": "4.57.6",
+      "vllm": "0.23.0"
+    },
+    "worker": {
+      "safetensors": "0.8.0",
+      "torch": "2.8.0+cu128",
+      "transformers": "4.57.6"
+    },
+    "revision": "6154cc22f19e7375994707986c1bd459e29621ac"
+  },
+  {
+    "series": "w068-pair32-a",
+    "model": "mPLUG/GUI-Owl-1.5-32B-Instruct",
+    "precision": "bf16",
+    "method": "A",
+    "origin": "w068",
+    "config_digest": "9449ddc95cd918dce3c9f170a8ab2757bb7daa4fe7aa25ec4e7cd5bf1d4a8590",
+    "cohort_digest": "c3ba972ce6e277d39a81da4b699a916ed0a3d307074821731fb4dc5b65cb901e",
+    "runtime": {
+      "torch": "2.11.0",
+      "transformers": "4.57.6",
+      "vllm": "0.23.0"
+    },
+    "worker": {
+      "safetensors": "0.8.0",
+      "torch": "2.8.0+cu128",
+      "transformers": "4.57.6"
+    },
+    "revision": "6154cc22f19e7375994707986c1bd459e29621ac"
+  },
+  {
+    "series": "w068-pair32-t",
+    "model": "mPLUG/GUI-Owl-1.5-32B-Instruct",
+    "precision": "bf16",
+    "method": "T",
+    "origin": "w068",
+    "config_digest": "9449ddc95cd918dce3c9f170a8ab2757bb7daa4fe7aa25ec4e7cd5bf1d4a8590",
+    "cohort_digest": "c3ba972ce6e277d39a81da4b699a916ed0a3d307074821731fb4dc5b65cb901e",
+    "runtime": {
+      "torch": "2.11.0",
+      "transformers": "4.57.6",
+      "vllm": "0.23.0"
+    },
+    "worker": {
+      "safetensors": "0.8.0",
+      "torch": "2.8.0+cu128",
+      "transformers": "4.57.6"
+    },
+    "revision": "6154cc22f19e7375994707986c1bd459e29621ac"
+  },
+  {
+    "series": "w068-pair32-g",
+    "model": "mPLUG/GUI-Owl-1.5-32B-Instruct",
+    "precision": "bf16",
+    "method": "G",
+    "origin": "w068",
+    "config_digest": "9449ddc95cd918dce3c9f170a8ab2757bb7daa4fe7aa25ec4e7cd5bf1d4a8590",
+    "cohort_digest": "c3ba972ce6e277d39a81da4b699a916ed0a3d307074821731fb4dc5b65cb901e",
+    "runtime": {
+      "torch": "2.11.0",
+      "transformers": "4.57.6",
+      "vllm": "0.23.0"
+    },
+    "worker": {
+      "safetensors": "0.8.0",
+      "torch": "2.8.0+cu128",
+      "transformers": "4.57.6"
+    },
+    "revision": "6154cc22f19e7375994707986c1bd459e29621ac"
+  },
+  {
+    "series": "w070-clear32-v",
+    "model": "mPLUG/GUI-Owl-1.5-32B-Instruct",
+    "precision": "bf16",
+    "method": "V",
+    "origin": "w070",
+    "config_digest": "9449ddc95cd918dce3c9f170a8ab2757bb7daa4fe7aa25ec4e7cd5bf1d4a8590",
+    "cohort_digest": "c3ba972ce6e277d39a81da4b699a916ed0a3d307074821731fb4dc5b65cb901e",
+    "runtime": {
+      "torch": "2.11.0",
+      "transformers": "4.57.6",
+      "vllm": "0.23.0"
+    },
+    "worker": {
+      "safetensors": "0.8.0",
+      "torch": "2.8.0+cu128",
+      "transformers": "4.57.6"
+    },
+    "revision": "6154cc22f19e7375994707986c1bd459e29621ac"
+  },
+  {
+    "series": "w072-plainboard32-t",
+    "model": "mPLUG/GUI-Owl-1.5-32B-Instruct",
+    "precision": "bf16",
+    "method": "T",
+    "origin": "w072",
+    "config_digest": "9449ddc95cd918dce3c9f170a8ab2757bb7daa4fe7aa25ec4e7cd5bf1d4a8590",
+    "cohort_digest": "c3ba972ce6e277d39a81da4b699a916ed0a3d307074821731fb4dc5b65cb901e",
+    "runtime": {
+      "torch": "2.11.0",
+      "transformers": "4.57.6",
+      "vllm": "0.23.0"
+    },
+    "worker": {
+      "safetensors": "0.8.0",
+      "torch": "2.8.0+cu128",
+      "transformers": "4.57.6"
+    },
+    "revision": "6154cc22f19e7375994707986c1bd459e29621ac"
+  },
+  {
+    "series": "w002-clear4-v",
+    "model": "mPLUG/GUI-Owl-1.5-4B-Instruct",
+    "precision": "bf16",
+    "method": "V",
+    "origin": "w002",
+    "config_digest": "42acf6e5fdf75dddca54acb40258934cf0db7f8385e718a38c4e852c358b11d5",
+    "cohort_digest": "c3ba972ce6e277d39a81da4b699a916ed0a3d307074821731fb4dc5b65cb901e",
+    "runtime": {
+      "torch": "2.11.0",
+      "transformers": "4.57.6",
+      "vllm": "0.23.0"
+    },
+    "worker": {
+      "safetensors": "0.8.0",
+      "torch": "2.8.0+cu128",
+      "transformers": "4.57.6"
+    }
+  },
+  {
+    "series": "w002-clear4-t",
+    "model": "mPLUG/GUI-Owl-1.5-4B-Instruct",
+    "precision": "bf16",
+    "method": "T",
+    "origin": "w002",
+    "config_digest": "42acf6e5fdf75dddca54acb40258934cf0db7f8385e718a38c4e852c358b11d5",
+    "cohort_digest": "c3ba972ce6e277d39a81da4b699a916ed0a3d307074821731fb4dc5b65cb901e",
+    "runtime": {
+      "torch": "2.11.0",
+      "transformers": "4.57.6",
+      "vllm": "0.23.0"
+    },
+    "worker": {
+      "safetensors": "0.8.0",
+      "torch": "2.8.0+cu128",
+      "transformers": "4.57.6"
+    }
+  },
+  {
+    "series": "w002-pilot4-a",
+    "model": "mPLUG/GUI-Owl-1.5-4B-Instruct",
+    "precision": "bf16",
+    "method": "A",
+    "origin": "w002",
+    "config_digest": "42acf6e5fdf75dddca54acb40258934cf0db7f8385e718a38c4e852c358b11d5",
+    "cohort_digest": "c3ba972ce6e277d39a81da4b699a916ed0a3d307074821731fb4dc5b65cb901e",
+    "runtime": {
+      "torch": "2.11.0",
+      "transformers": "4.57.6",
+      "vllm": "0.23.0"
+    },
+    "worker": {
+      "safetensors": "0.8.0",
+      "torch": "2.8.0+cu128",
+      "transformers": "4.57.6"
+    }
+  },
+  {
+    "series": "w002-pilot4-t",
+    "model": "mPLUG/GUI-Owl-1.5-4B-Instruct",
+    "precision": "bf16",
+    "method": "T",
+    "origin": "w002",
+    "config_digest": "42acf6e5fdf75dddca54acb40258934cf0db7f8385e718a38c4e852c358b11d5",
+    "cohort_digest": "c3ba972ce6e277d39a81da4b699a916ed0a3d307074821731fb4dc5b65cb901e",
+    "runtime": {
+      "torch": "2.11.0",
+      "transformers": "4.57.6",
+      "vllm": "0.23.0"
+    },
+    "worker": {
+      "safetensors": "0.8.0",
+      "torch": "2.8.0+cu128",
+      "transformers": "4.57.6"
+    }
+  },
+  {
+    "series": "w002-baseline112-a",
+    "model": "mPLUG/GUI-Owl-1.5-4B-Instruct",
+    "precision": "bf16",
+    "method": "A",
+    "origin": "w002",
+    "config_digest": "42acf6e5fdf75dddca54acb40258934cf0db7f8385e718a38c4e852c358b11d5",
+    "cohort_digest": "c3ba972ce6e277d39a81da4b699a916ed0a3d307074821731fb4dc5b65cb901e",
+    "runtime": {
+      "torch": "2.11.0",
+      "transformers": "4.57.6",
+      "vllm": "0.23.0"
+    },
+    "worker": {
+      "safetensors": "0.8.0",
+      "torch": "2.8.0+cu128",
+      "transformers": "4.57.6"
+    }
+  },
+  {
+    "series": "w002-baseline112-b",
+    "model": "mPLUG/GUI-Owl-1.5-4B-Instruct",
+    "precision": "fp8mixed",
+    "method": "B",
+    "origin": "w002",
+    "config_digest": "42acf6e5fdf75dddca54acb40258934cf0db7f8385e718a38c4e852c358b11d5",
+    "cohort_digest": "c3ba972ce6e277d39a81da4b699a916ed0a3d307074821731fb4dc5b65cb901e",
+    "runtime": {
+      "torch": "2.11.0",
+      "transformers": "4.57.6",
+      "vllm": "0.23.0"
+    },
+    "worker": {
+      "safetensors": "0.8.0",
+      "torch": "2.8.0+cu128",
+      "transformers": "4.57.6"
+    }
+  },
+  {
+    "series": "w141-q36f3web-v",
+    "model": "Qwen/Qwen3.6-35B-A3B-FP8",
+    "precision": "fp8official",
+    "method": "V",
+    "origin": "w141",
+    "config_digest": "570ef7ea45a7e1d3de2b1d3c70c4ac3562d0e768acdc195778cb4f4d95025845",
+    "cohort_digest": "c3ba972ce6e277d39a81da4b699a916ed0a3d307074821731fb4dc5b65cb901e",
+    "runtime": {
+      "torch": "2.11.0",
+      "transformers": "4.57.6",
+      "vllm": "0.23.0"
+    },
+    "worker": {
+      "safetensors": "0.8.0",
+      "torch": "2.8.0+cu128",
+      "transformers": "4.57.6"
+    }
+  },
+  {
+    "series": "w143-q36m3web-v",
+    "model": "Qwen/Qwen3.6-35B-A3B-FP8",
+    "precision": "fp8official",
+    "method": "V",
+    "origin": "w143",
+    "config_digest": "570ef7ea45a7e1d3de2b1d3c70c4ac3562d0e768acdc195778cb4f4d95025845",
+    "cohort_digest": "c3ba972ce6e277d39a81da4b699a916ed0a3d307074821731fb4dc5b65cb901e",
+    "runtime": {
+      "torch": "2.11.0",
+      "transformers": "4.57.6",
+      "vllm": "0.23.0"
+    },
+    "worker": {
+      "safetensors": "0.8.0",
+      "torch": "2.8.0+cu128",
+      "transformers": "4.57.6"
+    }
+  },
+  {
+    "series": "w141-q36f3easy-v",
+    "model": "Qwen/Qwen3.6-35B-A3B-FP8",
+    "precision": "fp8official",
+    "method": "V",
+    "origin": "w141",
+    "config_digest": "570ef7ea45a7e1d3de2b1d3c70c4ac3562d0e768acdc195778cb4f4d95025845",
+    "cohort_digest": "c3ba972ce6e277d39a81da4b699a916ed0a3d307074821731fb4dc5b65cb901e",
+    "runtime": {
+      "torch": "2.11.0",
+      "transformers": "4.57.6",
+      "vllm": "0.23.0"
+    },
+    "worker": {
+      "safetensors": "0.8.0",
+      "torch": "2.8.0+cu128",
+      "transformers": "4.57.6"
+    }
+  },
+  {
+    "series": "w143-q36m3easy-v",
+    "model": "Qwen/Qwen3.6-35B-A3B-FP8",
+    "precision": "fp8official",
+    "method": "V",
+    "origin": "w143",
+    "config_digest": "570ef7ea45a7e1d3de2b1d3c70c4ac3562d0e768acdc195778cb4f4d95025845",
+    "cohort_digest": "c3ba972ce6e277d39a81da4b699a916ed0a3d307074821731fb4dc5b65cb901e",
+    "runtime": {
+      "torch": "2.11.0",
+      "transformers": "4.57.6",
+      "vllm": "0.23.0"
+    },
+    "worker": {
+      "safetensors": "0.8.0",
+      "torch": "2.8.0+cu128",
+      "transformers": "4.57.6"
+    }
+  }
+]

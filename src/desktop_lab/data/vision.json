@@ -1,0 +1,152 @@
+[
+  {
+    "size": 4,
+    "task": "ScreenSpot-Pro",
+    "lang": "zh",
+    "n": 455,
+    "ok": 231,
+    "abstentions": 108,
+    "invalid": 0,
+    "wrong": 116,
+    "correctPoints": 231,
+    "correctRefusals": 0,
+    "badRefusals": 108,
+    "missing": 0,
+    "firstCorrect": 173,
+    "ms": [
+      562.04,
+      719.03
+    ],
+    "ask": [
+      207.76,
+      250.99
+    ],
+    "under200": 0,
+    "askUnder200": 74
+  },
+  {
+    "size": 4,
+    "task": "ScreenSpot-Pro",
+    "lang": "en",
+    "n": 455,
+    "ok": 221,
+    "abstentions": 130,
+    "invalid": 0,
+    "wrong": 104,
+    "correctPoints": 221,
+    "correctRefusals": 0,
+    "badRefusals": 130,
+    "missing": 0,
+    "firstCorrect": 180,
+    "ms": [
+      553.87,
+      721.61
+    ],
+    "ask": [
+      203.44,
+      246.52
+    ],
+    "under200": 0,
+    "askUnder200": 66
+  },
+  {
+    "size": 8,
+    "task": "ScreenSpot-Pro",
+    "lang": "zh",
+    "n": 455,
+    "ok": 193,
+    "abstentions": 124,
+    "invalid": 0,
+    "wrong": 138,
+    "correctPoints": 193,
+    "correctRefusals": 0,
+    "badRefusals": 124,
+    "missing": 0,
+    "firstCorrect": 159,
+    "ms": [
+      808.43,
+      970.86
+    ],
+    "ask": [
+      308.27,
+      358.54
+    ],
+    "under200": 0,
+    "askUnder200": 0
+  },
+  {
+    "size": 8,
+    "task": "ScreenSpot-Pro",
+    "lang": "en",
+    "n": 455,
+    "ok": 218,
+    "abstentions": 116,
+    "invalid": 0,
+    "wrong": 121,
+    "correctPoints": 218,
+    "correctRefusals": 0,
+    "badRefusals": 116,
+    "missing": 0,
+    "firstCorrect": 178,
+    "ms": [
+      808.18,
+      975.48
+    ],
+    "ask": [
+      307.53,
+      354.22
+    ],
+    "under200": 0,
+    "askUnder200": 0
+  },
+  {
+    "size": 4,
+    "task": "OSWorld-G",
+    "lang": "all",
+    "n": 564,
+    "ok": 317,
+    "abstentions": 92,
+    "invalid": 2,
+    "wrong": 179,
+    "correctPoints": 291,
+    "correctRefusals": 26,
+    "badRefusals": 66,
+    "missing": 54,
+    "firstCorrect": 315,
+    "ms": [
+      483.31,
+      536.13
+    ],
+    "ask": [
+      189.4,
+      220.07
+    ],
+    "under200": 1,
+    "askUnder200": 243
+  },
+  {
+    "size": 8,
+    "task": "OSWorld-G",
+    "lang": "all",
+    "n": 564,
+    "ok": 337,
+    "abstentions": 87,
+    "invalid": 0,
+    "wrong": 167,
+    "correctPoints": 310,
+    "correctRefusals": 27,
+    "badRefusals": 60,
+    "missing": 54,
+    "firstCorrect": 340,
+    "ms": [
+      748.72,
+      803.08
+    ],
+    "ask": [
+      300.01,
+      335.66
+    ],
+    "under200": 0,
+    "askUnder200": 20
+  }
+]

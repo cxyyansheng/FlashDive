@@ -1,0 +1,634 @@
+[
+  {
+    "scale": 8,
+    "game": "cups",
+    "arm": "V",
+    "level": 1,
+    "score": 0,
+    "n": 5,
+    "hit": 0,
+    "extra": 0,
+    "sent": 1,
+    "timely": 0,
+    "timeouts": 5,
+    "agentMs": 62628.38,
+    "blocked": 15,
+    "captured": 515,
+    "validPicks": 0,
+    "points": [
+      0,
+      0,
+      0
+    ],
+    "allInputs": [
+      696.04,
+      696.04
+    ],
+    "fast": [
+      761.95,
+      1193.41
+    ],
+    "officialRT": [
+      null,
+      null
+    ],
+    "rounds": [
+      {
+        "i": 1,
+        "code": "timeout",
+        "ms": null,
+        "score": 0,
+        "base": 0,
+        "speed": 0,
+        "follow": 0
+      },
+      {
+        "i": 2,
+        "code": "timeout",
+        "ms": null,
+        "score": 0,
+        "base": 0,
+        "speed": 0,
+        "follow": 0
+      },
+      {
+        "i": 3,
+        "code": "timeout",
+        "ms": null,
+        "score": 0,
+        "base": 0,
+        "speed": 0,
+        "follow": 0
+      },
+      {
+        "i": 4,
+        "code": "timeout",
+        "ms": null,
+        "score": 0,
+        "base": 0,
+        "speed": 0,
+        "follow": 0
+      },
+      {
+        "i": 5,
+        "code": "timeout",
+        "ms": null,
+        "score": 0,
+        "base": 0,
+        "speed": 0,
+        "follow": 0
+      }
+    ],
+    "locations": "none"
+  },
+  {
+    "scale": 8,
+    "game": "cups",
+    "arm": "S",
+    "level": 1,
+    "score": 0,
+    "n": 5,
+    "hit": 0,
+    "extra": 2,
+    "sent": 3,
+    "timely": 0,
+    "timeouts": 5,
+    "agentMs": 62006.58,
+    "blocked": 0,
+    "captured": 510,
+    "validPicks": 0,
+    "points": [
+      0,
+      0,
+      0
+    ],
+    "allInputs": [
+      1206.62,
+      1220.89
+    ],
+    "fast": [
+      787.55,
+      1125.85
+    ],
+    "officialRT": [
+      null,
+      null
+    ],
+    "rounds": [
+      {
+        "i": 1,
+        "code": "timeout",
+        "ms": null,
+        "score": 0,
+        "base": 0,
+        "speed": 0,
+        "follow": 0
+      },
+      {
+        "i": 2,
+        "code": "timeout",
+        "ms": null,
+        "score": 0,
+        "base": 0,
+        "speed": 0,
+        "follow": 0
+      },
+      {
+        "i": 3,
+        "code": "timeout",
+        "ms": null,
+        "score": 0,
+        "base": 0,
+        "speed": 0,
+        "follow": 0
+      },
+      {
+        "i": 4,
+        "code": "timeout",
+        "ms": null,
+        "score": 0,
+        "base": 0,
+        "speed": 0,
+        "follow": 0
+      },
+      {
+        "i": 5,
+        "code": "timeout",
+        "ms": null,
+        "score": 0,
+        "base": 0,
+        "speed": 0,
+        "follow": 0
+      }
+    ],
+    "locations": "none"
+  },
+  {
+    "scale": 32,
+    "game": "cups",
+    "arm": "V",
+    "level": 1,
+    "score": 142,
+    "n": 5,
+    "hit": 3,
+    "extra": 0,
+    "sent": 6,
+    "timely": 0,
+    "timeouts": 0,
+    "agentMs": 69484.46,
+    "blocked": 0,
+    "captured": 565,
+    "validPicks": 5,
+    "points": [
+      135,
+      5,
+      2
+    ],
+    "allInputs": [
+      1932.72,
+      2398.95
+    ],
+    "fast": [
+      1672.9,
+      2740.45
+    ],
+    "officialRT": [
+      5333,
+      6119
+    ],
+    "rounds": [
+      {
+        "i": 1,
+        "code": "wrong",
+        "ms": 6119,
+        "score": 0,
+        "base": 0,
+        "speed": 0,
+        "follow": 0
+      },
+      {
+        "i": 2,
+        "code": "correct",
+        "ms": 5333,
+        "score": 47,
+        "base": 45,
+        "speed": 0,
+        "follow": 2
+      },
+      {
+        "i": 3,
+        "code": "correct",
+        "ms": 5877,
+        "score": 45,
+        "base": 45,
+        "speed": 0,
+        "follow": 0
+      },
+      {
+        "i": 4,
+        "code": "wrong",
+        "ms": 2142,
+        "score": 0,
+        "base": 0,
+        "speed": 0,
+        "follow": 0
+      },
+      {
+        "i": 5,
+        "code": "correct",
+        "ms": 2563,
+        "score": 50,
+        "base": 45,
+        "speed": 5,
+        "follow": 0
+      }
+    ],
+    "locations": "right"
+  },
+  {
+    "scale": 32,
+    "game": "cups",
+    "arm": "S",
+    "level": 1,
+    "score": 94,
+    "n": 5,
+    "hit": 2,
+    "extra": 1,
+    "sent": 6,
+    "timely": 0,
+    "timeouts": 0,
+    "agentMs": 67049.62,
+    "blocked": 0,
+    "captured": 544,
+    "validPicks": 5,
+    "points": [
+      90,
+      4,
+      0
+    ],
+    "allInputs": [
+      2128.31,
+      2949.26
+    ],
+    "fast": [
+      1796.37,
+      3141.41
+    ],
+    "officialRT": [
+      3254,
+      5780
+    ],
+    "rounds": [
+      {
+        "i": 1,
+        "code": "correct",
+        "ms": 3254,
+        "score": 49,
+        "base": 45,
+        "speed": 4,
+        "follow": 0
+      },
+      {
+        "i": 2,
+        "code": "wrong",
+        "ms": 5642,
+        "score": 0,
+        "base": 0,
+        "speed": 0,
+        "follow": 0
+      },
+      {
+        "i": 3,
+        "code": "wrong",
+        "ms": 2156,
+        "score": 0,
+        "base": 0,
+        "speed": 0,
+        "follow": 0
+      },
+      {
+        "i": 4,
+        "code": "correct",
+        "ms": 5780,
+        "score": 45,
+        "base": 45,
+        "speed": 0,
+        "follow": 0
+      },
+      {
+        "i": 5,
+        "code": "wrong",
+        "ms": 2339,
+        "score": 0,
+        "base": 0,
+        "speed": 0,
+        "follow": 0
+      }
+    ],
+    "locations": "middle"
+  },
+  {
+    "scale": 32,
+    "game": "cups",
+    "arm": "L",
+    "level": 1,
+    "score": 98,
+    "n": 5,
+    "hit": 2,
+    "extra": 1,
+    "sent": 7,
+    "timely": 0,
+    "timeouts": 0,
+    "agentMs": 61456.88,
+    "blocked": 0,
+    "captured": 497,
+    "validPicks": 5,
+    "points": [
+      90,
+      8,
+      0
+    ],
+    "allInputs": [
+      1803.76,
+      2407.43
+    ],
+    "fast": [
+      1653.83,
+      2156.39
+    ],
+    "completedFast": [
+      1654.72,
+      2156.39
+    ],
+    "queueMs": [
+      0.04,
+      0.1
+    ],
+    "beforeExecution": [
+      13,
+      18
+    ],
+    "firstChunk": [
+      1254.41,
+      1716.94
+    ],
+    "officialRT": [
+      2206,
+      3863
+    ],
+    "inputPhase": {
+      "pick": 5,
+      "bad": 1
+    },
+    "rounds": [
+      {
+        "i": 1,
+        "code": "correct",
+        "ms": 2206,
+        "score": 51,
+        "base": 45,
+        "speed": 6,
+        "follow": 0
+      },
+      {
+        "i": 2,
+        "code": "wrong",
+        "ms": 2017,
+        "score": 0,
+        "base": 0,
+        "speed": 0,
+        "follow": 0
+      },
+      {
+        "i": 3,
+        "code": "wrong",
+        "ms": 2109,
+        "score": 0,
+        "base": 0,
+        "speed": 0,
+        "follow": 0
+      },
+      {
+        "i": 4,
+        "code": "correct",
+        "ms": 3863,
+        "score": 47,
+        "base": 45,
+        "speed": 2,
+        "follow": 0
+      },
+      {
+        "i": 5,
+        "code": "wrong",
+        "ms": 3071,
+        "score": 0,
+        "base": 0,
+        "speed": 0,
+        "follow": 0
+      }
+    ],
+    "locations": "middle"
+  },
+  {
+    "scale": 32,
+    "game": "cups",
+    "arm": "M",
+    "level": 1,
+    "score": 0,
+    "n": 5,
+    "hit": 0,
+    "extra": 9,
+    "sent": 10,
+    "timely": 0,
+    "timeouts": 5,
+    "agentMs": 122214.95,
+    "blocked": 0,
+    "captured": 980,
+    "validPicks": 0,
+    "points": [
+      0,
+      0,
+      0
+    ],
+    "allInputs": [
+      3630.44,
+      5518.93
+    ],
+    "fast": [
+      2645.26,
+      3303.04
+    ],
+    "completedFast": [
+      2683.01,
+      3303.04
+    ],
+    "queueMs": [
+      0.05,
+      0.09
+    ],
+    "beforeExecution": [
+      28,
+      43
+    ],
+    "firstChunk": [
+      2299.51,
+      2878.14
+    ],
+    "officialRT": [
+      null,
+      null
+    ],
+    "inputPhase": {
+      "pick": 8,
+      "ready": 1
+    },
+    "rounds": [
+      {
+        "i": 1,
+        "code": "timeout",
+        "ms": null,
+        "score": 0,
+        "base": 0,
+        "speed": 0,
+        "follow": 0
+      },
+      {
+        "i": 2,
+        "code": "timeout",
+        "ms": null,
+        "score": 0,
+        "base": 0,
+        "speed": 0,
+        "follow": 0
+      },
+      {
+        "i": 3,
+        "code": "timeout",
+        "ms": null,
+        "score": 0,
+        "base": 0,
+        "speed": 0,
+        "follow": 0
+      },
+      {
+        "i": 4,
+        "code": "timeout",
+        "ms": null,
+        "score": 0,
+        "base": 0,
+        "speed": 0,
+        "follow": 0
+      },
+      {
+        "i": 5,
+        "code": "timeout",
+        "ms": null,
+        "score": 0,
+        "base": 0,
+        "speed": 0,
+        "follow": 0
+      }
+    ],
+    "locations": "above"
+  },
+  {
+    "scale": 8,
+    "game": "foley",
+    "arm": "V",
+    "level": 1,
+    "score": 0,
+    "n": 6,
+    "hit": 1,
+    "extra": 2,
+    "sent": 6,
+    "timely": 1,
+    "agentMs": 26111.14,
+    "blocked": 0,
+    "captured": 218,
+    "allInputs": [
+      1165.94,
+      1360.47
+    ],
+    "fast": [
+      918.75,
+      1144.87
+    ],
+    "status": "end_card",
+    "invalid": false
+  },
+  {
+    "scale": 8,
+    "game": "foley",
+    "arm": "S",
+    "level": 1,
+    "score": 0,
+    "n": 6,
+    "hit": 0,
+    "extra": 0,
+    "sent": 0,
+    "timely": 0,
+    "agentMs": 26070.94,
+    "blocked": 0,
+    "captured": 214,
+    "allInputs": [
+      null,
+      null
+    ],
+    "fast": [
+      778.4,
+      1343.24
+    ],
+    "status": "end_card",
+    "invalid": false
+  },
+  {
+    "scale": 32,
+    "game": "foley",
+    "arm": "V",
+    "level": 1,
+    "score": 0,
+    "n": 6,
+    "hit": 0,
+    "extra": 0,
+    "sent": 1,
+    "timely": 0,
+    "agentMs": 26134.51,
+    "blocked": 0,
+    "captured": 217,
+    "allInputs": [
+      1920.95,
+      1920.95
+    ],
+    "fast": [
+      1521.18,
+      1814.3
+    ],
+    "status": "end_card",
+    "invalid": false
+  },
+  {
+    "scale": 32,
+    "game": "foley",
+    "arm": "S",
+    "level": 1,
+    "score": 0,
+    "n": 6,
+    "hit": 0,
+    "extra": 0,
+    "sent": 3,
+    "timely": 0,
+    "agentMs": 26199.24,
+    "blocked": 0,
+    "captured": 217,
+    "allInputs": [
+      1810.13,
+      1952.2
+    ],
+    "fast": [
+      1602.54,
+      1827
+    ],
+    "status": "end_card",
+    "invalid": false
+  }
+]

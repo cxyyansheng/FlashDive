@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>FlashDive</title>
+<style>
+:root{color-scheme:light dark;--paper:#f7f6f2;--panel:#fff;--ink:#192e35;--muted:#57676a;--edge:#dddeda;--cool:#09665e;--tint:#e6f2ec;--gold:#915315;--track:#eee;--base:#ae773c;--bar:#188675;--rose:#b63c42}
+@media(prefers-color-scheme:dark){:root{--paper:#111d24;--panel:#19272f;--ink:#e9f2ee;--muted:#a4b6bc;--edge:#35464b;--cool:#80dac7;--tint:#1a403f;--gold:#f2bf75;--track:#334147;--base:#dba260;--bar:#6ac1ae;--rose:#f09b98}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.62 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1112px;margin:auto;padding:25px 32px 50px}header,nav,.inline,.pair-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand,.kicker,.counter{font:600 12px/1.45 ui-monospace,Consolas,monospace;letter-spacing:.07em;color:var(--cool)}
+.brand{display:flex;align-items:center;gap:10px}
+.brand i{display:flex;gap:3px;transform:skewX(-14deg)}
+.brand b{background:var(--cool);width:5px;height:18px}
+.brand b:first-child{opacity:.4}.brand b:nth-child(2){opacity:.68}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,4.7vw,46px);line-height:1.23;letter-spacing:-.04em;margin:33px 0 10px}h2{font-size:22px;letter-spacing:-.02em;line-height:1.4;margin-top:5px}h3{font-size:16px;margin-bottom:8px}
+p{max-width:85ch}p,small,footer,.fine{color:var(--muted)}.fine,small{font-size:14px}footer{margin-top:28px;font-size:13px}
+nav{justify-content:flex-start;border-bottom:1px solid var(--edge);margin:22px 0;gap:24px}
+button,select{font:inherit;font-size:15px;color:inherit;background:var(--panel);border:1px solid var(--edge);border-radius:9px;min-height:43px;padding:8px 15px;cursor:pointer;max-width:100%}
+button:focus-visible,select:focus-visible{outline:3px solid var(--bar);outline-offset:2px}button:hover:not(:disabled){border-color:var(--cool)}
+button:disabled{opacity:.47;cursor:default}
+nav button{border:0;border-radius:0;border-bottom:3px solid transparent;background:transparent;color:var(--muted);padding:10px 0}
+nav button[aria-pressed=true]{border-bottom-color:var(--cool);color:var(--cool);font-weight:660}
+.main-btn{background:var(--cool);color:var(--panel);border-color:var(--cool);font-weight:600}
+.box{background:var(--panel);border:1px solid var(--edge);border-radius:16px;padding:25px;min-width:0}
+.pair-head{margin-bottom:18px}.pair-head label{display:block;max-width:100%;min-width:0}
+select{display:block;margin-top:5px;max-width:100%;width:370px;text-overflow:ellipsis}
+.grid{display:grid;grid-template-columns:1.35fr 1fr;gap:18px}
+.chart,.demo,.events{display:flex;flex-direction:column;gap:20px}
+.meter{display:flex;align-items:baseline;gap:8px;justify-content:space-between;flex-wrap:wrap}
+.meter b,.strong{font-weight:650}.meter span{font-size:14px;color:var(--muted)}
+.num{font-size:clamp(25px,4vw,36px);letter-spacing:-.04em;line-height:1.3;color:var(--cool);font-weight:630}
+.negative{color:var(--rose)}.twobar{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 15px;margin-top:8px}
+.track{background:var(--track);height:12px;border-radius:3px;overflow:hidden}
+.track i{height:100%;display:block;background:var(--bar);border-radius:inherit}
+.track .base,.dot.base{background:var(--base)}
+.dot{width:10px;height:10px;display:inline-block;border-radius:2px;margin-right:6px;background:var(--bar)}
+.twobar span{font-size:14px;text-align:right}
+.tag{border-radius:6px;padding:3px 9px;background:var(--tint);color:var(--cool);font-weight:600;font-size:13px}
+.horizontal{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{border-bottom:1px solid var(--edge);padding:9px 3px;text-align:right;white-space:nowrap}
+th{font-weight:550;color:var(--muted)}
+td:first-child,th:first-child{text-align:left}
+.details{margin-top:17px}.note{margin-top:16px;color:var(--muted);font-size:14px}
+summary{cursor:pointer;font-weight:600}
+.reader{background:#f6f5ef;color:#28383d;border-radius:12px;overflow:hidden;min-height:260px}
+.reader.dark{background:#122832;color:#eff7f6}.reader.dark .ghost{background:#29434b;color:#f4f7fb}
+.reader header{border-bottom:1px solid #82959753;padding:14px 20px;font-size:14px}
+.paper{padding:17px 20px;display:grid;gap:12px;font-size:16px;line-height:1.7}
+.large .paper{font-size:20px}
+.ghost{padding:4px 10px;border-radius:6px;background:#e4e6df;color:#344349;font-size:14px;display:inline-block;margin:3px 4px 3px 0}
+.ghost.focus{outline:2px solid var(--bar);outline-offset:2px}.intent{padding:12px 15px;background:var(--tint);color:var(--cool);border-radius:9px;font-weight:520}
+.events ol{padding:0;margin:0;list-style:none}.events li{display:flex;gap:12px;align-items:center;border-bottom:1px solid var(--edge);padding:8px 0;font-size:14px}
+.events li code{font-size:12px;flex:0 0 54px;color:var(--muted)}
+.events li:last-child{color:var(--cool);font-weight:600}.events li.reject{color:var(--rose)}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}.pair-head{display:grid;grid-template-columns:minmax(0,1fr)}select{width:100%}main{padding:17px}.box{padding:18px}nav{gap:16px}.brand{letter-spacing:0;font-size:11px}}
+@media(max-width:390px){nav{gap:11px}nav button{font-size:13px}.box{padding:14px}.twobar{gap:5px 8px}.fine,small{font-size:13px}.inline{gap:6px}}
+</style>
+<main>
+<header><div class="brand"><i aria-hidden="true"><b></b><b></b><b></b></i> FLASHDIVE  /  RESEARCH</div><button id="language">English</button></header>
+<h1 id="heading"></h1><p id="intro"></p>
+<nav aria-label="View"><button id="measure"></button><button id="try"></button><button id="arena"></button></nav>
+<section id="report">
+<div class="pair-head"><div><div class="kicker" id="device">NVIDIA RTX 6000D</div><h2 id="model"></h2></div>
+<label for="pair"><span class="fine" id="choice"></span><select id="pair"></select></label></div>
+<div class="grid">
+<div class="box chart">
+<div class="inline"><div><div class="num" id="gain"></div><small id="metric"></small></div><span id="n" class="tag"></span></div>
+<div class="inline fine"><span id="legend"></span><span>P50 / P95 · ms</span></div>
+<div id="bars" class="chart" aria-live="polite"></div>
+<p id="timing" class="fine"></p><p id="range" class="fine"></p>
+</div>
+<div class="box"><div class="num" id="success"></div><small id="metric2"></small>
+<div class="horizontal" id="counts"></div><p id="limit" class="note"></p></div>
+</div>
+<details class="details box"><summary id="failureTitle"></summary><div id="failure"></div></details>
+<p id="context" class="note"></p></section>
+<section id="demo" hidden>
+<div class="pair-head"><div><div class="kicker">CPU · OFFLINE</div><h2 id="readerTitle"></h2></div>
+<label for="scenario"><span id="testlabel" class="fine"></span><select id="scenario"></select></label></div>
+<div class="grid">
+<div class="box demo">
+<div class="intent" id="request"></div>
+<div class="reader" id="reader"><header><b id="book"></b><div id="toolbar"></div></header><div class="paper"><strong id="bookTitle"></strong><div id="passage"></div><div id="options"></div></div></div>
+<div class="actions"><button class="main-btn" id="play"></button><button id="step"></button><button id="rewind"></button></div></div>
+<div class="box events"><div class="inline"><h3 id="trace"></h3><span id="counter" class="counter"></span></div>
+<ol id="timeline"></ol><div aria-live="polite" class="intent" id="status"></div></div>
+</div><p class="note" id="demoNote"></p></section>
+<section id="game" hidden>
+<div class="box"><div class="kicker">SKYDIVE-ARENA · L1</div><h2 id="gameTitle"></h2><p class="note" id="gameNote"></p>
+<div class="horizontal" id="scores"></div><p class="note" id="gameExtra"></p></div>
+<div class="box details"><h3 id="roundTitle"></h3><div class="horizontal" id="rounds"></div></div></section>
+<footer id="foot"></footer>
+</main>
+<script type="application/json" id="evidence">EVIDENCE_PAYLOAD</script>
+<script>
+'use strict'
+const $ = id => document.getElementById(id)
+const db = JSON.parse($('evidence').textContent)
+let zh = true, view='measure', chosen=0, which='none', index=0, timer=null
+const L=(cn,en)=>zh?cn:en
+const put=(id,s)=>{$(id).textContent=s}
+const fmt=n=>n==null?'—':Math.round(n).toLocaleString(zh?'zh-CN':'en-US')
+const ms=arr=>arr?arr.map(fmt).join(' / '):'—'
+const times=x=>x==null?'—':x.toFixed(2)+'×'
+function cell(tag,text) {
+ const t=document.createElement(tag);t.textContent=String(text);return t
+}
+function table(id,headers,rows) {
+ const e=document.createElement('table')
+ for(const [i,row] of [headers,...rows].entries()){
+   const tr=document.createElement('tr');row.forEach(x=>tr.append(cell(i?'td':'th',x)));e.append(tr)
+ }
+ $(id).replaceChildren(e)
+}
+function choose(id,options,value){
+ $(id).replaceChildren(...options.map(([k,t])=>new Option(t,k)))
+ $(id).value=String(value)
+}
+function draw(){
+ const r=db.pairs[chosen],a=r.control,b=r.candidate
+ put('model',r.model.split('/').at(-1))
+ put('device','RTX 6000D   /   '+r.precision.map(v=>v.toUpperCase()).join(' → '))
+ put('gain',times(r.full.gain));$('gain').className='num'+(r.full.gain!=null&&r.full.gain<1?' negative':'')
+ put('metric',L('含复核整任务 · 中位数之比','Task including review · ratio of medians'))
+ put('n',r.full.n+' / '+r.n+L(' 共同完成',' jointly completed'))
+ $('legend').innerHTML='<i class="dot base"></i>'+L('基线','Reference')+'　<i class="dot"></i>'+L('候选','Variant')
+ const bars=[]
+ for(const [txt,p] of [[L('第一步正确输入','First correct step'),r.first],[L('每步正确输入','Correct clicks'),r.steps],[L('含复核整任务','Task incl. review'),r.full]]){
+   const fragment=document.createElement('div'),label=document.createElement('div')
+   label.className='meter';label.append(cell('b',txt),cell('span','n = '+p.n+'  ·  '+times(p.gain)));fragment.append(label)
+   const block=document.createElement('div');block.className='twobar'
+   const max=Math.max(p.base?.[0]||0,p.proposed?.[0]||0,1)
+   for(const [i,v] of [p.base,p.proposed].entries()){
+     const track=cell('div',''),bar=cell('i','');track.className='track';bar.className=i?'alt':'base'
+     bar.style.width=100*(v?.[0]||0)/max+'%';track.append(bar);block.append(track,cell('span',ms(v)))
+   }
+   fragment.append(block);bars.push(fragment)
+ }
+ $('bars').replaceChildren(...bars)
+ put('timing',L('每行按较慢的中位数缩放。速度只在两组共同成功时计算。逐题倍率中位数为 ','Each row scales to the slower median. Only joint successes qualify. Median of individual ratios is ')+times(r.full.typical)+L('。','.'))
+ put('success',a.ok+' → '+b.ok+' / '+r.n)
+ put('metric2',L('完成并通过复核的任务','Tasks completed and reviewed'))
+ table('counts',[L('全部计划','All scheduled'),L('基线','Reference'),L('候选','Variant')],
+ [['plan','计划步骤','Steps'],['correct','正确','Correct'],['within200','≤200 ms 正确','Correct ≤200 ms'],['wrong','误发','Wrong'],['missed','未执行','Not sent'],['reviewFailures','已点完仍失败','Post-click failures']].map(([k,c,e])=>[L(c,e),a[k],b[k]]))
+ const pct=(x,n)=>n?(100*x/n).toFixed(1)+'%':'—'
+ const ci=r.ci.speed95?.map(x=>x.toFixed(2)).join('–')
+ put('range',r.key+'  ·  '+L('整任务 95% 区间 ','Task 95% interval ')+(ci?ci+'×':'—')+'  ·  '+L('达 3× ','≥3× ')+r.full.atLeast3+'/'+r.full.n)
+ const mtp=r.key.startsWith('qwen')
+ const native=L('原生 MTP 草稿接受数（含预热）','Native MTP accepted drafts (warm-up included)')+' '+db.mtp.accepted+'/'+db.mtp.drafted+L('。 ','. ')
+ const timely=L('候选在全部计划步骤中，200 ms 内正确占 ','Variant correct ≤200 ms across all planned steps: ')+pct(b.within200,b.plan)+L('。 ','. ')
+ put('limit',timely+(mtp?native+(r.key==='qwen-easy'?L('三条单步练习全部完成，含复核的整任务中位数上升。','All three easy tasks finished. Median time including review increased.'):L('网页正确步数由 10 降至 6。两条长任务都失败。','Correct web steps fell from 10 to 6. Both long routes failed.')):
+   r.key==='owl8-one-three'?L('增加两个候选能多完成四条路线，整任务中位数略慢。','Two more proposals completed four more tasks, with a slightly slower median.'):
+   r.key==='owl4-mixed'?L('此组同时改变精度，不能单独归因于框架。','Precision also changes in this comparison.'):
+   r.n<=16?L('小样本筛选。不能据此确认总体成功率。','Small pilot. The sample cannot establish task reliability.'):
+   L('控件匹配与回执参与核验。原版和拆步方案的差距包含协议与图像预算的影响。','Control checks and receipts are used. Stock vs decomposed paths also change the protocol and image budget.')))
+ const keys=new Set([...Object.keys(a.reasons),...Object.keys(b.reasons)])
+ const causes={bad_point:['落点无效','Invalid point'],mismatch:['目标不符','Target mismatch'],stale_frame:['画面过期','Stale frame'],no_match:['未匹配','No match'],unsupported_verb:['动作不支持','Unsupported verb'],after_all_actions:['点完未通过','Post-click failure'],hover_changed:['悬停状态变化','Hover changed'],other_stop:['其他中止','Other stop'],not_unique:['无法唯一核验','Ambiguous target'],missing_target:['缺少目标','Missing target'],stale_target:['目标过期','Stale target'],history_veto:['复核拦截','Review veto']}
+ table('failure',[L('停止原因','Stop reason'),L('基线','Reference'),L('候选','Variant')],Array.from(keys,k=>[causes[k]?L(...causes[k]):k,a.reasons[k]||0,b.reasons[k]||0]))
+ put('context',L('完整路线不含服务启动。同一条路线可参加多项对照。未完成不计为快速完成。详见 docs/MEASUREMENT.md。','Startup is excluded. Routes can recur in different comparisons. Failed tasks never count as fast completions. See docs/MEASUREMENT.md.'))
+}
+function arena(){
+ const rows=db.games.filter(r=>r.game==='cups')
+ const names={V:L('原版','Stock'),S:L('提前采集','Early capture'),L:L('最新帧','Latest'),M:L('最多五帧','Up to five')}
+ put('gameTitle',L('原版的 48 分优势从哪来','Where did the 48-point gap come from?'))
+ put('gameNote',L('32B 原版五轮都选右侧，提前采集版五轮都选中间。多答对一轮解释了 45 分，速度奖励和跟随奖励合计解释了 3 分。','The 32B stock loop always picked right. Early capture always picked the middle. One extra hit accounts for 45 points, speed and following for 3.'))
+ table('scores',[L('路径','Path'),L('官方分','Score'),L('命中','Hits'),L('额外输入','Extra'),L('超时','Timeouts'),L('帧到输入 · ms','Frame to input · ms')],
+ rows.map(r=>[r.scale+'B · '+names[r.arm],r.score,r.hit+' / '+r.n,r.extra,r.timeouts,ms(r.allInputs)]))
+ put('gameExtra',L('A1 Cups 每个条件仅一局。固定时长关卡不能按运行总时间比较加速。两种 8B 都耗尽 36 步。','A1 Cups has one episode per condition. A fixed clock cannot measure whole-task speedup. Both 8B runs ran out of their 36 steps.'))
+ put('roundTitle',L('32B 各轮得分','32B points by round'))
+ table('rounds',[L('路径','Path'),'1','2','3','4','5',L('合计','Sum')],rows.filter(r=>r.scale===32).map(r=>[names[r.arm],...r.rounds.map(t=>t.score),r.score]))
+}
+function showDemo(){
+ const r=db.traces[which], current=r.events[index],done=index===r.events.length-1
+ const labels={settings:L('阅读设置','Reading settings'),large:L('大号字体','Large type'),night:L('夜间模式','Night mode')}
+ const ops={receive:L('收到指令','Intent received'),propose:L('提出动作','Proposed'),receipt:L('已执行','Committed'),change:L('改为夜间模式','Changed intent'),stop:L('收到停止','Stop received'),refresh:L('画面已变','Frame changed'),discard:L('丢弃旧动作','Discarded'),review:L('最终复核','Final review')}
+ put('request',current.generation===2&&which==='change'?L('新指令 · 只切换夜间模式','New instruction · night mode only'):L('点「阅读设置」然后点「大号字体」然后点「夜间模式」','Reading settings → Large type → Night mode'))
+ $('reader').className='reader'+(current.large?' large':'')+(current.night?' dark':'')
+ const button=k=>{
+   const el=cell('span',labels[k]);el.className='ghost'+(current.op==='propose'&&current.action===k?' focus':'')
+   return el
+ }
+ $('toolbar').replaceChildren(button('settings'))
+ $('options').replaceChildren(...(current.expanded?[button('large'),button('night')]:[]))
+ put('book',L('阅读器','Reader'))
+ put('bookTitle',L('窗边的小站','The platform by the window'))
+ put('passage',L('天刚亮，站台边的灯一盏一盏熄灭。第一班车沿着河岸开来。','At dawn the platform lamps went out one by one. The first train followed the river into town.'))
+ put('counter',(index+1)+' / '+r.events.length)
+ $('timeline').replaceChildren(...r.events.slice(0,index+1).map(v=>{
+   const el=document.createElement('li')
+   if(v.op==='discard')el.className='reject'
+   el.append(cell('code','G'+v.generation+' F'+v.frame),cell('span',ops[v.op]+(v.action?' · '+labels[v.action]:'')))
+   return el
+ }))
+ put('status',(done?(r.verified?L('复核通过','Verified'):L('已停止','Stopped')):L('进行中','In progress'))+' · '+current.commits+L(' 次提交',' committed'))
+ put('play',timer?L('暂停','Pause'):done?L('重播','Replay'):L('播放','Play'))
+ $('step').disabled=done
+}
+function pause(){clearInterval(timer);timer=null}
+function advance(){index=Math.min(index+1,db.traces[which].events.length-1);if(index===db.traces[which].events.length-1)pause();showDemo()}
+function reset(){pause();index=0;showDemo()}
+function refresh(){
+ pause()
+ document.documentElement.lang=zh?'zh-CN':'en'
+ put('language',L('English','中文'))
+ put('heading',L('桌面助手的每一步','Inside a desktop action'))
+ put('intro',L('看一次操作从提议到复核要多久，哪些步骤被拦下，以及用户改令后发生了什么。','Inspect time to input and review, missed actions, and what happens when the user changes course.'))
+ for(const [k,c,e] of [['measure','性能对比','Performance'],['try','交互演示','Demo'],['arena','动态追踪','Tracking']]){
+   $(k).setAttribute('aria-pressed',String(view===k));put(k,L(c,e))
+ }
+ $('report').hidden=view!=='measure';$('demo').hidden=view!=='try';$('game').hidden=view!=='arena'
+ put('choice',L('模型与对照组','Model and comparison'))
+ choose('pair',db.pairs.map((v,i)=>[i,v.size+'B · '+L(v.zh,v.title)]),chosen)
+ put('failureTitle',L('失败原因与拒绝执行','Failures and blocked actions'))
+ put('readerTitle',L('一次可中断的阅读设置','An interruptible reader task'))
+ put('testlabel',L('第二次提交前的事件','Event before the second commit'))
+ choose('scenario',[['none',L('正常执行三步','Three actions')],['stop',L('用户停止','Stop')],['change',L('中途改令','Change intent')],['refresh',L('画面变化，重新提议','Refresh and propose again')]],which)
+ put('step',L('下一步','Next event'));put('rewind',L('重置','Reset'));put('trace',L('指令代次与帧号','Intent and frame'))
+ put('demoNote',L('播放由 Python 演示生成的模拟事件。播放节奏仅为方便阅读，不代表真实速度。不会读取屏幕或控制鼠标。','Replays events from the Python CPU simulation at a reading pace. No real timing, screen access or mouse control.'))
+ put('foot',L('独立研究项目 · 已内嵌脱敏的测量结果 · 不联网','Independent research · Embedded numerical evidence · Offline'))
+ draw();showDemo();arena()
+}
+$('language').onclick=()=>{zh=!zh;refresh()}
+for(const k of ['measure','try','arena'])$(k).onclick=()=>{view=k;refresh()}
+$('pair').onchange=()=>{chosen=Number($('pair').value);draw()}
+$('scenario').onchange=()=>{which=$('scenario').value;reset()}
+$('rewind').onclick=reset
+$('step').onclick=()=>{pause();advance()}
+$('play').onclick=()=>{
+ if(timer){pause()}else{
+   if(index===db.traces[which].events.length-1) index=0
+   timer=setInterval(advance,780)
+ }
+ showDemo()
+}
+refresh()
+</script>
+</html>

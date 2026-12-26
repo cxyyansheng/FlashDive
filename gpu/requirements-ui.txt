@@ -1,0 +1,13 @@
+# UI process. Tested on Linux with CPython 3.12.
+Pillow==11.3.0
+playwright==1.66.1
+starlette==1.11.2
+uvicorn==0.58.0
+dbus-fast==5.2.0
+python-xlib==0.33
+# Text-only MiniSkydive integration (no microphone or speech model).
+httpx==0.28.1
+numpy==2.3.2
+pydantic==2.14.4
+python-multipart==0.0.37
+websockets==17.4
