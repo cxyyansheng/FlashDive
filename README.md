@@ -2,9 +2,11 @@
 
 [简体中文](README.zh-CN.md) · [Run a benchmark](docs/BENCHMARK.md) · [Research](docs/research/README.md) · [Results](docs/RESULTS.md) · [Roadmap](ROADMAP.md) · [Contribute](CONTRIBUTING.md)
 
-**Where does a desktop agent spend its time?** FlashDive measures the time from a fresh screen to a click, then follows the task through final verification. It runs the [MiniSkydive](https://github.com/MiG-NJU/MiniSkydive) action loop with the same reader, input checks and task on both sides. You can change how long the agent waits and when it repeats visual inference.
+**FlashDive is a high-performance desktop agent framework built on [MiniSkydive](https://github.com/MiG-NJU/MiniSkydive).** It explores real-time GUI interaction through efficient visual perception, faster action generation and asynchronous inference scheduling.
 
-**Research preview · 0.2.0** — The local benchmark runs on a CPU with no private model files. The broader desktop experiments use a separate Linux client. This project is independent of the MiniSkydive team.
+The local benchmark runs the same MiniSkydive action loop, reader, task and click checks in both arms. You can vary the wait after each click and the reuse of identical visual inputs separately, then measure time to a correct click and time to verified task completion.
+
+**Research preview · 0.2.0** — The local benchmark runs on a CPU with no private model files. The broader desktop experiments use a separate Linux client.
 
 ## Watch a real run
 
@@ -74,3 +76,7 @@ The 3.19× comparison changes task decomposition, image processing and execution
 - [Roadmap](ROADMAP.md) · [Contribution guide](CONTRIBUTING.md) · [Citation](CITATION.cff) · [License](LICENSE) · [Third-party notices](docs/THIRD_PARTY.md)
 
 Keep the optional control panel on loopback. Test only in an isolated environment you are authorized to operate.
+
+## Acknowledgments
+
+We thank the [MiG-NJU MiniSkydive team](https://github.com/MiG-NJU/MiniSkydive) for the agent runtime and action loop. FlashDive includes an unmodified runtime subset from [revision 19013b5](https://github.com/MiG-NJU/MiniSkydive/tree/19013b5915ab38c379f2b08d48a160fa17e654bd) under the [Apache License 2.0](src/flashdive/_upstream/LICENSE). See [NOTICE](NOTICE) for attribution.

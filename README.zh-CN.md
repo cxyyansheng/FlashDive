@@ -2,9 +2,11 @@
 
 [English](README.md) · [安装与实测](docs/BENCHMARK.md) · [11 步探索回顾](docs/JOURNEY.zh-CN.md) · [研究导航](docs/research/README.md) · [全部结果](docs/RESULTS.md) · [路线图](ROADMAP.md) · [参与贡献](CONTRIBUTING.md)
 
-**桌面智能体时间花在哪一步？** FlashDive 既测看到画面后多久点对，也测完成任务并复核需要多久。两组运行同一个 [MiniSkydive](https://github.com/MiG-NJU/MiniSkydive) 动作循环，使用相同模型、题目和点击检查。你可以分别改变等待策略和重复识别策略，查看各自的收益。
+**FlashDive 是一个基于 [MiniSkydive](https://github.com/MiG-NJU/MiniSkydive) 构建的高性能桌面智能体框架。** 我们通过视觉感知优化、动作生成加速和异步推理调度，探索实时桌面交互的性能极限。
 
-**研究预览版 0.2.0**。本地对照只用 CPU 就能运行，无需私有权重。更大范围的桌面实验另有 Linux 客户端。本项目独立于 MiniSkydive 上游团队。
+本地对照的两组都运行 MiniSkydive 的动作循环，使用相同的识别模型、任务和点击检查。你可以分别调整点击后的等待时间，或在图像输入完全相同时复用识别结果，看看这两项改动各自能缩短多少点击延迟和含复核的整任务耗时。
+
+**研究预览版 0.2.0**。本地对照只用 CPU 就能运行，无需私有权重。更大范围的桌面实验另有 Linux 客户端。
 
 ## 先看一次真实运行
 
@@ -74,3 +76,7 @@ Ridge-6 的整任务收益几乎都来自减少等待。公开 Qwen 模型的首
 - [路线图](ROADMAP.md) · [贡献指南](CONTRIBUTING.md) · [引用信息](CITATION.cff) · [许可](LICENSE) · [第三方声明](docs/THIRD_PARTY.md)
 
 仅在有授权的隔离环境中运行，控制面板只绑定本机。
+
+## 致谢
+
+感谢 [MiG-NJU 的 MiniSkydive 团队](https://github.com/MiG-NJU/MiniSkydive) 提供智能体运行时和动作循环。FlashDive 收录了上游[版本 19013b5](https://github.com/MiG-NJU/MiniSkydive/tree/19013b5915ab38c379f2b08d48a160fa17e654bd) 的部分运行时代码，保留原样，遵循 [Apache 2.0 许可](src/flashdive/_upstream/LICENSE)。来源与署名见 [NOTICE](NOTICE)。
